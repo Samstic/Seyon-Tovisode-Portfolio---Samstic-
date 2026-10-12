@@ -45,16 +45,16 @@ export function MilestoneNotice({
         <GlassSurface
           variant="elevated"
           rounded="xl"
-          className="p-6 sm:p-7 border border-white/[0.15] bg-[#0E1420]/95 shadow-[0_24px_50px_rgba(0,0,0,0.7)]"
+          className="p-6 sm:p-7 border border-slate-200 dark:border-white/[0.15] bg-white dark:bg-[#0E1420]/95 shadow-2xl"
         >
           <div className="flex items-center justify-between mb-4">
-            <span className="text-[11px] font-bold tracking-[0.1em] uppercase text-[#60A5FA] flex items-center gap-1.5">
+            <span className="text-[11px] font-bold tracking-[0.1em] uppercase text-[#1A56DB] dark:text-[#60A5FA] flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#1A56DB]" />
               {badge}
             </span>
             <button
               onClick={onClose}
-              className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/[0.08] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA]"
+              className="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A56DB] cursor-pointer"
               aria-label="Close notification"
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -65,12 +65,12 @@ export function MilestoneNotice({
 
           <h3
             id="milestone-title"
-            className="text-lg sm:text-xl font-bold text-white tracking-tight mb-2"
+            className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-2"
           >
             {title}
           </h3>
 
-          <p className="text-sm text-slate-300 leading-relaxed mb-6">
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
             {message}
           </p>
 

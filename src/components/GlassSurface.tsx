@@ -24,14 +24,14 @@ export function GlassSurface({
   }[rounded];
 
   const variantClasses = {
-    base: 'bg-[#101522] border border-white/[0.07] shadow-sm',
-    elevated: 'bg-[#131B28] border border-white/[0.09] shadow-md',
-    subtle: 'bg-[#0E131E]/60 border border-white/[0.05]',
-    header: 'bg-[#0B0F17]/90 backdrop-blur-md border-b border-white/[0.08]',
+    base: 'bg-white/80 dark:bg-[#101522] border border-slate-200/80 dark:border-white/[0.07] shadow-sm text-slate-800 dark:text-slate-200',
+    elevated: 'bg-white dark:bg-[#131B28] border border-slate-200 dark:border-white/[0.09] shadow-md dark:shadow-xl text-slate-800 dark:text-slate-200',
+    subtle: 'bg-slate-100/70 dark:bg-[#0E131E]/60 border border-slate-200/60 dark:border-white/[0.05] text-slate-800 dark:text-slate-200',
+    header: 'bg-white/90 dark:bg-[#0B0F17]/90 backdrop-blur-md border-b border-slate-200 dark:border-white/[0.08]',
   }[variant];
 
   const interactiveClasses = interactive
-    ? 'transition-all duration-200 hover:border-white/[0.16] hover:bg-[#141C2B]'
+    ? 'transition-all duration-200 hover:border-slate-300 dark:hover:border-white/[0.16] hover:bg-slate-50 dark:hover:bg-[#141C2B]'
     : '';
 
   return (

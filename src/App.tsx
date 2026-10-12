@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { ThemeProvider } from './context/ThemeContext';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { CapabilitiesSection } from './components/CapabilitiesSection';
@@ -77,65 +78,67 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#0B0F17] text-[#DFE2EE] font-sans antialiased selection:bg-[#1A56DB] selection:text-white flex flex-col justify-between overflow-x-hidden">
-      
-      {/* Background Architectural Canvas Grid Lines (Ultra subtle, restrained) */}
-      <div
-        className="pointer-events-none fixed inset-0 z-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"
-        aria-hidden="true"
-      />
-
-      {/* Application Sticky Header */}
-      <Header
-        activeSectionId={activeSectionId}
-        onNavClick={handleNavClick}
-        onCtaClick={handleContactClick}
-      />
-
-      {/* Main Content Area - Strictly Ordered Sequence */}
-      <main className="relative z-10 flex-1 flex flex-col justify-center">
-        {/* 01 — HERO */}
-        <Hero
-          onExploreClick={handleExploreClick}
-          onContactClick={handleContactClick}
+    <ThemeProvider>
+      <div className="relative min-h-screen bg-[#F8FAFC] dark:bg-[#0B0F17] text-slate-900 dark:text-[#DFE2EE] font-sans antialiased selection:bg-[#1A56DB] selection:text-white flex flex-col justify-between overflow-x-hidden transition-colors">
+        
+        {/* Background Architectural Canvas Grid Lines (Ultra subtle, restrained) */}
+        <div
+          className="pointer-events-none fixed inset-0 z-0 bg-[linear-gradient(to_right,rgba(15,23,42,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.035)_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"
+          aria-hidden="true"
         />
 
-        {/* 02 — CAPABILITIES */}
-        <CapabilitiesSection />
+        {/* Application Sticky Header */}
+        <Header
+          activeSectionId={activeSectionId}
+          onNavClick={handleNavClick}
+          onCtaClick={handleContactClick}
+        />
 
-        {/* 03 — WORK */}
-        <ProjectsSection />
+        {/* Main Content Area - Strictly Ordered Sequence */}
+        <main className="relative z-10 flex-1 flex flex-col justify-center">
+          {/* 01 — HERO */}
+          <Hero
+            onExploreClick={handleExploreClick}
+            onContactClick={handleContactClick}
+          />
 
-        {/* 04 — ABOUT */}
-        <AboutSection />
+          {/* 02 — CAPABILITIES */}
+          <CapabilitiesSection />
 
-        {/* 05 — HOW I THINK / HOW I BUILD */}
-        <ProcessSection />
+          {/* 03 — WORK */}
+          <ProjectsSection />
 
-        {/* 06 — CONTACT */}
-        <ContactSection />
-      </main>
+          {/* 04 — ABOUT */}
+          <AboutSection />
 
-      {/* 07 — FOOTER */}
-      <Footer onNavClick={handleNavClick} />
+          {/* 05 — HOW I THINK / HOW I BUILD */}
+          <ProcessSection />
 
-      {/* Signature Scroll-Driven 3D Coin Portrait Transition */}
-      <ScrollCoinTransition />
+          {/* 06 — CONTACT */}
+          <ContactSection />
+        </main>
 
-      {/* Intelligent Floating Contact Button with Micro-Glitch Accent */}
-      <FloatingContactButton />
+        {/* 07 — FOOTER */}
+        <Footer onNavClick={handleNavClick} />
 
-      {/* Back to Top subtle interaction */}
-      <BackToTop />
+        {/* Signature Scroll-Driven 3D Coin Portrait Transition */}
+        <ScrollCoinTransition />
 
-      {/* Milestone Modal Notice for auxiliary triggers */}
-      <MilestoneNotice
-        isOpen={notice.isOpen}
-        onClose={closeNotice}
-        title={notice.title}
-        message={notice.message}
-        badge={notice.badge}
-      />
-    </div>
+        {/* Intelligent Floating Contact Button with Micro-Glitch Accent */}
+        <FloatingContactButton />
+
+        {/* Back to Top subtle interaction */}
+        <BackToTop />
+
+        {/* Milestone Modal Notice for auxiliary triggers */}
+        <MilestoneNotice
+          isOpen={notice.isOpen}
+          onClose={closeNotice}
+          title={notice.title}
+          message={notice.message}
+          badge={notice.badge}
+        />
+      </div>
+    </ThemeProvider>
   );
 }

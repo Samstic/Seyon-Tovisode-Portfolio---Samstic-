@@ -35,11 +35,11 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       primary:
         'bg-[#1A56DB] text-white shadow-[0_4px_16px_rgba(26,86,219,0.35),inset_0_1px_0_rgba(255,255,255,0.25)] hover:bg-[#2563EB] hover:shadow-[0_8px_24px_rgba(37,99,235,0.45)] border border-[#3B82F6]/30',
       secondary:
-        'bg-white/[0.06] text-slate-100 hover:bg-white/[0.1] border border-white/[0.12] hover:border-white/[0.22] shadow-[0_4px_14px_rgba(0,0,0,0.25)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.35)]',
+        'bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-200 hover:border-slate-300 shadow-sm dark:bg-white/[0.06] dark:text-slate-100 dark:hover:bg-white/[0.1] dark:border-white/[0.12] dark:hover:border-white/[0.22] dark:shadow-[0_4px_14px_rgba(0,0,0,0.25)]',
       outline:
-        'bg-transparent text-slate-200 hover:text-white border border-white/[0.18] hover:border-white/[0.35] hover:bg-white/[0.04]',
+        'bg-transparent text-slate-700 hover:text-slate-900 border border-slate-300 hover:border-slate-400 hover:bg-slate-100/60 dark:text-slate-200 dark:hover:text-white dark:border-white/[0.18] dark:hover:border-white/[0.35] dark:hover:bg-white/[0.04]',
       ghost:
-        'bg-transparent text-slate-300 hover:text-white hover:bg-white/[0.06]',
+        'bg-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/[0.06]',
     }[variant];
 
     const widthClass = fullWidth ? 'w-full' : '';

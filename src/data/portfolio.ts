@@ -91,7 +91,7 @@ export const NAV_ITEMS: NavItem[] = [
     label: 'CAPABILITIES',
     id: 'capabilities',
     status: 'active',
-    description: 'Engineering tools, technical stack, and craft competencies.',
+    description: 'Graphic design, web design, brand identity, and UI/UX design disciplines.',
   },
   {
     label: 'WORK',

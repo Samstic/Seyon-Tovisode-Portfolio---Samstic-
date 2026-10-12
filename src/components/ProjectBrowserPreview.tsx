@@ -27,10 +27,10 @@ export function ProjectBrowserPreview({
 
   return (
     <div
-      className={`relative rounded-xl overflow-hidden bg-[#070A10] border border-white/[0.12] shadow-2xl flex flex-col group transition-all duration-300 ${className}`}
+      className={`relative rounded-xl overflow-hidden bg-slate-100 dark:bg-[#070A10] border border-slate-300 dark:border-white/[0.12] shadow-xl dark:shadow-2xl flex flex-col group transition-all duration-300 ${className}`}
     >
       {/* Subtle, Modern Browser Header Frame */}
-      <div className="h-10 px-4 bg-[#0E1420] border-b border-white/[0.08] flex items-center justify-between select-none">
+      <div className="h-10 px-4 bg-slate-200/90 dark:bg-[#0E1420] border-b border-slate-300/80 dark:border-white/[0.08] flex items-center justify-between select-none">
         {/* Window Chrome Indicators */}
         <div className="flex items-center gap-1.5" aria-hidden="true">
           <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
@@ -39,9 +39,9 @@ export function ProjectBrowserPreview({
         </div>
 
         {/* Live Domain Bar with SSL Padlock */}
-        <div className="flex items-center gap-2 px-3 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-mono text-slate-300 max-w-[200px] sm:max-w-xs truncate">
+        <div className="flex items-center gap-2 px-3 py-1 rounded-md bg-white/80 dark:bg-white/[0.04] border border-slate-300 dark:border-white/[0.06] text-[11px] font-mono text-slate-700 dark:text-slate-300 max-w-[200px] sm:max-w-xs truncate shadow-2xs">
           <svg
-            className="w-3 h-3 text-emerald-400 shrink-0"
+            className="w-3 h-3 text-emerald-500 dark:text-emerald-400 shrink-0"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -64,7 +64,7 @@ export function ProjectBrowserPreview({
               type="button"
               onClick={onExpand}
               aria-label={`Expand preview of ${project.title}`}
-              className="p-1 rounded text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
+              className="p-1 rounded text-slate-500 hover:text-slate-900 hover:bg-slate-300/60 dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
               title="Expand preview"
             >
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -83,7 +83,7 @@ export function ProjectBrowserPreview({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Open ${project.title} live in new tab`}
-            className="p-1 rounded text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors"
+            className="p-1 rounded text-slate-500 hover:text-slate-900 hover:bg-slate-300/60 dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/[0.08] transition-colors"
             title="Open live site"
           >
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

@@ -33,7 +33,7 @@ export function BackToTop() {
       type="button"
       onClick={scrollToTop}
       aria-label="Back to top of portfolio"
-      className="fixed bottom-6 left-6 z-40 p-2.5 sm:p-3 rounded-xl bg-[#0E1420]/85 backdrop-blur-xl border border-white/[0.12] text-slate-300 hover:text-white hover:border-[#60A5FA]/40 hover:bg-[#131B2A] hover:-translate-y-1 hover:shadow-[0_12px_36px_rgba(26,86,219,0.35)] shadow-[0_8px_30px_rgba(0,0,0,0.6)] transition-all duration-300 motion-spring cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] active:translate-y-0 active:scale-90 group animate-reveal-up"
+      className="fixed bottom-6 left-6 z-40 p-2.5 sm:p-3 rounded-xl bg-white/90 dark:bg-[#0E1420]/85 backdrop-blur-xl border border-slate-200 dark:border-white/[0.12] text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-[#1A56DB] dark:hover:border-[#60A5FA]/40 hover:bg-slate-100 dark:hover:bg-[#131B2A] hover:-translate-y-1 hover:shadow-lg dark:hover:shadow-[0_12px_36px_rgba(26,86,219,0.35)] shadow-md dark:shadow-[0_8px_30px_rgba(0,0,0,0.6)] transition-all duration-300 motion-spring cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A56DB] dark:focus-visible:ring-[#60A5FA] active:translate-y-0 active:scale-90 group animate-reveal-up"
     >
       <div className="flex items-center gap-2">
         <svg

@@ -28,7 +28,7 @@ export function Display({
 
   return (
     <Component
-      className={`text-slate-100 ${sizeClasses} ${className}`}
+      className={`text-slate-900 dark:text-slate-100 ${sizeClasses} ${className}`}
       {...props}
     >
       {children}
@@ -64,7 +64,7 @@ export function Heading({
 
   return (
     <Component
-      className={`text-slate-100 ${sizeClasses} ${className}`}
+      className={`text-slate-900 dark:text-slate-100 ${sizeClasses} ${className}`}
       {...props}
     >
       {children}
@@ -90,7 +90,7 @@ export function Body({
     sm: 'text-xs sm:text-sm leading-normal',
   }[size];
 
-  const colorClass = muted ? 'text-slate-400' : 'text-slate-300';
+  const colorClass = muted ? 'text-slate-500 dark:text-slate-400' : 'text-slate-700 dark:text-slate-300';
 
   return (
     <p
@@ -123,10 +123,10 @@ export function Label({
   }[size];
 
   const colorClass = accent
-    ? 'text-[#60A5FA]'
+    ? 'text-[#1A56DB] dark:text-[#60A5FA]'
     : muted
-    ? 'text-slate-400'
-    : 'text-slate-300';
+    ? 'text-slate-500 dark:text-slate-400'
+    : 'text-slate-600 dark:text-slate-300';
 
   return (
     <span

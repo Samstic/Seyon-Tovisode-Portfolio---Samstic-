@@ -94,7 +94,7 @@ export function ImageContainer({
       style={{
         perspective: '1000px',
       }}
-      className={`relative rounded-2xl overflow-hidden bg-[#0F1420] border border-white/[0.12] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.65)] ${className}`}
+      className={`relative rounded-2xl overflow-hidden bg-slate-100 dark:bg-[#0F1420] border border-slate-300/80 dark:border-white/[0.12] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.12)] dark:shadow-[0_20px_50px_-10px_rgba(0,0,0,0.65)] ${className}`}
     >
       <div
         className="w-full h-full transition-transform duration-300 ease-out will-change-transform"
@@ -105,7 +105,7 @@ export function ImageContainer({
               : 'none',
         }}
       >
-        <div className={`relative w-full ${aspectClasses} overflow-hidden bg-[#0A0E16]`}>
+        <div className={`relative w-full ${aspectClasses} overflow-hidden bg-slate-100 dark:bg-[#0A0E16]`}>
           {!hasError ? (
             <picture className="w-full h-full block">
               {webpSrc && <source srcSet={webpSrc} type="image/webp" />}

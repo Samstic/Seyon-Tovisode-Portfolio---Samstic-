@@ -66,10 +66,10 @@ export function Hero({ onExploreClick, onContactClick }: HeroProps) {
           <div className="lg:col-span-7 flex flex-col justify-center space-y-6 sm:space-y-8 order-2 lg:order-1">
             
             {/* Status & Availability - Clean unboxed text metadata */}
-            <div className="flex items-center gap-2.5 text-xs text-slate-400 animate-reveal-up" style={{ animationDelay: '100ms' }}>
+            <div className="flex items-center gap-2.5 text-xs text-slate-500 dark:text-slate-400 animate-reveal-up" style={{ animationDelay: '100ms' }}>
               <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#60A5FA] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#60A5FA] shadow-[0_0_8px_rgba(96,165,250,0.8)]" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#1A56DB] dark:bg-[#60A5FA] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#1A56DB] dark:bg-[#60A5FA] shadow-[0_0_8px_rgba(26,86,219,0.8)] dark:shadow-[0_0_8px_rgba(96,165,250,0.8)]" />
               </span>
               <Label size="sm" accent className="tracking-[0.1em]">
                 {personalProfile.availabilityStatus}
@@ -78,26 +78,26 @@ export function Hero({ onExploreClick, onContactClick }: HeroProps) {
 
             {/* Core Identity & Authoritative Professional Positioning */}
             <div className="space-y-3 sm:space-y-4 animate-reveal-up" style={{ animationDelay: '200ms' }}>
-              <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-400 font-medium">
+              <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium">
                 <span>{personalProfile.professionalTitles[0]}</span>
-                <span className="text-slate-600" aria-hidden="true">/</span>
+                <span className="text-slate-300 dark:text-slate-600" aria-hidden="true">/</span>
                 <span>{personalProfile.professionalTitles[1]}</span>
-                <span className="text-slate-600" aria-hidden="true">/</span>
-                <span className="text-slate-200">{personalProfile.professionalTitles[2]}</span>
+                <span className="text-slate-300 dark:text-slate-600" aria-hidden="true">/</span>
+                <span className="text-slate-800 dark:text-slate-200">{personalProfile.professionalTitles[2]}</span>
               </div>
 
-              <Display size="xl" className="text-white uppercase tracking-tight">
+              <Display size="xl" className="text-slate-900 dark:text-white uppercase tracking-tight">
                 {personalProfile.brandName}
               </Display>
 
-              <Heading size="md" className="text-[#94A3B8] font-normal leading-relaxed max-w-2xl">
+              <Heading size="md" className="text-slate-600 dark:text-[#94A3B8] font-normal leading-relaxed max-w-2xl">
                 {personalProfile.primaryTitle}
               </Heading>
             </div>
 
             {/* Authoritative Introductory Statement (Exact User Copy - Paragraph 1) */}
             <div className="border-l-2 border-[#1A56DB] pl-4 sm:pl-5 py-1 animate-reveal-up" style={{ animationDelay: '300ms' }}>
-              <Body size="lg" className="text-slate-200 leading-relaxed max-w-xl">
+              <Body size="lg" className="text-slate-700 dark:text-slate-200 leading-relaxed max-w-xl">
                 {personalProfile.aboutMe.paragraph1}
               </Body>
             </div>
@@ -141,21 +141,21 @@ export function Hero({ onExploreClick, onContactClick }: HeroProps) {
               <GlassSurface
                 variant="subtle"
                 rounded="lg"
-                className="p-4 sm:p-5 border border-white/[0.06] bg-[#0E131E]/60 hover:border-white/[0.12] transition-all duration-200"
+                className="p-4 sm:p-5 border border-slate-200/90 dark:border-white/[0.06] bg-slate-100/90 dark:bg-[#0E131E]/60 hover:border-slate-300 dark:hover:border-white/[0.12] transition-all duration-200 shadow-sm"
               >
-                <div className="flex items-center gap-2 mb-2 text-slate-400">
-                  <span className="text-[11px] font-semibold tracking-wider uppercase text-slate-300">
+                <div className="flex items-center gap-2 mb-2 text-slate-500 dark:text-slate-400">
+                  <span className="text-[11px] font-semibold tracking-wider uppercase text-slate-700 dark:text-slate-300">
                     Working Philosophy
                   </span>
                 </div>
-                <p className="text-xs text-slate-300 leading-relaxed">
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                   {personalProfile.aboutMe.paragraph2}
                 </p>
-                <div className="mt-3 pt-2 border-t border-white/[0.04] flex items-center justify-between text-[11px] text-slate-400">
+                <div className="mt-3 pt-2 border-t border-slate-200/80 dark:border-white/[0.04] flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
                   <span>Seyon Tovisode</span>
                   <a
                     href="#about"
-                    className="hover:text-slate-200 transition-colors cursor-pointer"
+                    className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors cursor-pointer"
                   >
                     Read more in About ↳
                   </a>
@@ -164,12 +164,12 @@ export function Hero({ onExploreClick, onContactClick }: HeroProps) {
             </div>
 
             {/* Core Competencies Footnote (Unboxed clean metadata) */}
-            <div className="pt-2 flex flex-wrap items-center gap-y-2 gap-x-4 text-xs text-slate-400">
-              <span className="text-slate-300 font-medium">Focus:</span>
+            <div className="pt-2 flex flex-wrap items-center gap-y-2 gap-x-4 text-xs text-slate-500 dark:text-slate-400">
+              <span className="text-slate-700 dark:text-slate-300 font-medium">Focus:</span>
               <span>Full-Stack Web</span>
-              <span className="text-slate-700" aria-hidden="true">•</span>
+              <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">•</span>
               <span>Interface Design &amp; Typography</span>
-              <span className="text-slate-700" aria-hidden="true">•</span>
+              <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">•</span>
               <span>Intelligent Systems</span>
             </div>
 
@@ -195,14 +195,14 @@ export function Hero({ onExploreClick, onContactClick }: HeroProps) {
                 </div>
 
                 {/* Editorial Caption Tag beneath portrait */}
-                <div className="mt-3 px-1 flex items-center justify-between text-xs text-slate-400">
+                <div className="mt-3 px-1 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                   <div className="flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#1A56DB]" />
-                    <span className="font-semibold text-slate-200 uppercase tracking-wider text-[11px]">
+                    <span className="font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider text-[11px]">
                       {personalProfile.name}
                     </span>
                   </div>
-                  <span className="text-[11px] text-slate-400 tracking-wide">
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400 tracking-wide">
                     Personal Photograph
                   </span>
                 </div>

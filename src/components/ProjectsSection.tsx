@@ -66,7 +66,7 @@ export function ProjectsSection() {
     <section
       id="work"
       aria-label="Completed Projects and Work Showcase"
-      className="relative w-full py-20 sm:py-28 lg:py-32 border-t border-white/[0.06] overflow-hidden scroll-mt-24 sm:scroll-mt-28"
+      className="relative w-full py-20 sm:py-28 lg:py-32 border-t border-slate-200/80 dark:border-white/[0.06] overflow-hidden scroll-mt-24 sm:scroll-mt-28"
     >
       {/* Background Architectural Canvas Glows with Ambient Breathing */}
       <div
@@ -89,29 +89,29 @@ export function ProjectsSection() {
               </Label>
             </div>
 
-            <Display size="lg" className="text-white uppercase tracking-tight">
+            <Display size="lg" className="text-slate-900 dark:text-white uppercase tracking-tight">
               WORK
             </Display>
 
-            <Body size="lg" className="text-slate-300 max-w-xl leading-relaxed">
+            <Body size="lg" className="text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
               Selected web applications, interface design projects, and interactive tools built for production.
             </Body>
           </div>
 
           {/* Index Counter & Navigation Controls */}
           <div className="flex items-center gap-4 self-start lg:self-end">
-            <div className="flex items-center gap-1.5 font-mono text-xs text-slate-400">
-              <span className="text-white font-semibold">{currentProject.number}</span>
+            <div className="flex items-center gap-1.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+              <span className="text-slate-900 dark:text-white font-semibold">{currentProject.number}</span>
               <span>/</span>
               <span>0{totalProjects}</span>
             </div>
 
-            <div className="flex items-center gap-1 bg-white/[0.04] p-1 rounded-xl border border-white/[0.08]">
+            <div className="flex items-center gap-1 bg-slate-100 dark:bg-white/[0.04] p-1 rounded-xl border border-slate-200 dark:border-white/[0.08]">
               <button
                 type="button"
                 onClick={goToPrev}
                 aria-label="Previous project"
-                className="w-9 h-9 rounded-lg flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/[0.1] hover:-translate-y-0.5 active:translate-y-0 active:scale-90 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA]"
+                className="w-9 h-9 rounded-lg flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/[0.1] hover:-translate-y-0.5 active:translate-y-0 active:scale-90 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -121,7 +121,7 @@ export function ProjectsSection() {
                 type="button"
                 onClick={goToNext}
                 aria-label="Next project"
-                className="w-9 h-9 rounded-lg flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/[0.1] hover:-translate-y-0.5 active:translate-y-0 active:scale-90 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA]"
+                className="w-9 h-9 rounded-lg flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/[0.1] hover:-translate-y-0.5 active:translate-y-0 active:scale-90 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -135,12 +135,12 @@ export function ProjectsSection() {
         <div
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="relative rounded-2xl overflow-hidden bg-[#0E131E] border border-white/[0.08] shadow-xl transition-all duration-300"
+          className="relative rounded-2xl overflow-hidden bg-white dark:bg-[#0E131E] border border-slate-200 dark:border-white/[0.08] shadow-lg dark:shadow-xl transition-all duration-300"
         >
           {/* Subtle Progress Timeline Bar along top edge */}
-          <div className="w-full h-1 bg-white/[0.06] overflow-hidden">
+          <div className="w-full h-1 bg-slate-100 dark:bg-white/[0.06] overflow-hidden">
             <div
-              className="h-full bg-blue-500 transition-all duration-500 ease-out"
+              className="h-full bg-[#1A56DB] dark:bg-blue-500 transition-all duration-500 ease-out"
               style={{ width: `${((currentIndex + 1) / totalProjects) * 100}%` }}
             />
           </div>
@@ -155,22 +155,22 @@ export function ProjectsSection() {
               
               {/* Category & Status Strip */}
               <div className="flex items-center gap-3">
-                <span className="px-2.5 py-1 rounded-md bg-blue-500/10 border border-blue-500/20 text-[#60A5FA] text-[11px] font-mono uppercase tracking-wider font-semibold">
+                <span className="px-2.5 py-1 rounded-md bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/20 text-[#1A56DB] dark:text-[#60A5FA] text-[11px] font-mono uppercase tracking-wider font-semibold">
                   {currentProject.category}
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-400">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-600 dark:text-emerald-400">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   Live Site
                 </span>
               </div>
 
               {/* Project Title & Short Verified Description */}
               <div className="space-y-3">
-                <h3 className="font-sans font-bold text-2xl sm:text-3xl lg:text-4xl text-white tracking-tight leading-tight">
+                <h3 className="font-sans font-bold text-2xl sm:text-3xl lg:text-4xl text-slate-900 dark:text-white tracking-tight leading-tight">
                   {currentProject.title}
                 </h3>
                 
-                <Body size="md" className="text-slate-300 leading-relaxed">
+                <Body size="md" className="text-slate-600 dark:text-slate-300 leading-relaxed">
                   {currentProject.shortDescription}
                 </Body>
               </div>
@@ -203,9 +203,9 @@ export function ProjectsSection() {
                 <button
                   type="button"
                   onClick={() => setIsImmersiveModalOpen(true)}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] hover:-translate-y-0.5 text-slate-200 hover:text-white border border-white/[0.1] hover:border-white/[0.2] text-xs font-semibold tracking-wider uppercase transition-all duration-200 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] hover:-translate-y-0.5 dark:text-slate-200 dark:hover:text-white border border-slate-200 dark:border-white/[0.1] hover:border-slate-300 dark:hover:border-white/[0.2] text-xs font-semibold tracking-wider uppercase transition-all duration-200 cursor-pointer shadow-xs"
                 >
-                  <svg className="w-4 h-4 text-[#60A5FA]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="w-4 h-4 text-[#1A56DB] dark:text-[#60A5FA]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
                   </svg>
                   <span>Preview</span>
@@ -217,7 +217,7 @@ export function ProjectsSection() {
                 <button
                   type="button"
                   onClick={() => setIsExpandedDetails(!isExpandedDetails)}
-                  className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-200 transition-colors cursor-pointer py-1"
+                  className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition-colors cursor-pointer py-1"
                 >
                   <span className="font-semibold uppercase tracking-wider text-[11px]">
                     {isExpandedDetails ? 'Hide Details' : 'Project Details'}
@@ -235,11 +235,11 @@ export function ProjectsSection() {
                 </button>
 
                 {isExpandedDetails && currentProject.details && (
-                  <div className="mt-3 p-4 rounded-xl bg-white/[0.03] border border-white/[0.06] space-y-2 animate-in fade-in duration-200">
-                    <div className="text-xs text-slate-300 leading-relaxed">
+                  <div className="mt-3 p-4 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.06] space-y-2 animate-in fade-in duration-200 text-slate-700 dark:text-slate-300">
+                    <div className="text-xs leading-relaxed">
                       {currentProject.details.overview}
                     </div>
-                    <div className="pt-2 border-t border-white/[0.04] flex flex-wrap gap-y-1 gap-x-3 text-[11px] text-slate-400 font-mono">
+                    <div className="pt-2 border-t border-slate-200/80 dark:border-white/[0.04] flex flex-wrap gap-y-1 gap-x-3 text-[11px] text-slate-500 dark:text-slate-400 font-mono">
                       <span>Host: {currentProject.platform}</span>
                       <span>•</span>
                       <span>Target: {currentProject.domain}</span>
@@ -271,28 +271,28 @@ export function ProjectsSection() {
                 type="button"
                 onClick={() => selectProject(idx)}
                 aria-selected={isSelected}
-                className={`text-left p-4 rounded-xl transition-all duration-300 motion-spring cursor-pointer border flex flex-col justify-between min-h-[100px] hover:-translate-y-1 active:translate-y-0 ${
+                className={`text-left p-4 rounded-xl transition-all duration-300 motion-spring cursor-pointer border flex flex-col justify-between min-h-[100px] hover:-translate-y-0.5 active:translate-y-0 shadow-xs ${
                   isSelected
-                    ? 'bg-[#131B2A] border-[#3B82F6]/70 shadow-[0_8px_24px_rgba(26,86,219,0.3)] ring-1 ring-[#60A5FA]/50 scale-[1.01]'
-                    : 'bg-[#0E1420]/60 hover:bg-[#131B2A]/80 border-white/[0.06] hover:border-white/[0.18] hover:shadow-[0_6px_20px_rgba(0,0,0,0.4)]'
+                    ? 'bg-blue-50/80 dark:bg-[#131B2A] border-blue-500/80 dark:border-[#3B82F6]/70 shadow-sm ring-1 ring-blue-500/30 dark:ring-[#60A5FA]/50 scale-[1.01]'
+                    : 'bg-white dark:bg-[#0E1420]/60 hover:bg-slate-50 dark:hover:bg-[#131B2A]/80 border-slate-200 dark:border-white/[0.06] hover:border-slate-300 dark:hover:border-white/[0.18]'
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-[#60A5FA] font-semibold">
+                  <span className="font-mono text-xs text-[#1A56DB] dark:text-[#60A5FA] font-semibold">
                     {proj.number}
                   </span>
                   <span
                     className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                      isSelected ? 'bg-[#60A5FA] shadow-[0_0_8px_rgba(96,165,250,0.8)] scale-125' : 'bg-slate-700'
+                      isSelected ? 'bg-[#1A56DB] dark:bg-[#60A5FA] shadow-[0_0_8px_rgba(26,86,219,0.8)] scale-125' : 'bg-slate-300 dark:bg-slate-700'
                     }`}
                   />
                 </div>
 
                 <div className="mt-2">
-                  <span className="font-sans font-semibold text-sm text-slate-100 block truncate">
+                  <span className="font-sans font-semibold text-sm text-slate-900 dark:text-slate-100 block truncate">
                     {proj.title}
                   </span>
-                  <span className="font-mono text-[11px] text-slate-400 block truncate mt-0.5">
+                  <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400 block truncate mt-0.5">
                     {proj.domain}
                   </span>
                 </div>

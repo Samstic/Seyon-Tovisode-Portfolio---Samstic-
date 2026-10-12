@@ -87,7 +87,7 @@ export function AboutSection() {
     <section
       id="about"
       aria-label="About Seyon Tovisode — Personal Identity & Philosophy"
-      className="relative w-full py-20 sm:py-28 lg:py-32 border-t border-white/[0.06] overflow-hidden scroll-mt-24 sm:scroll-mt-28"
+      className="relative w-full py-20 sm:py-28 lg:py-32 border-t border-slate-200/80 dark:border-white/[0.06] overflow-hidden scroll-mt-24 sm:scroll-mt-28"
     >
       {/* Background Architectural Canvas Accents (Controlled, non-neon with ambient breathing) */}
       <div
@@ -102,7 +102,7 @@ export function AboutSection() {
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12 space-y-16 sm:space-y-24">
         
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-white/[0.06]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-slate-200/80 dark:border-white/[0.06]">
           <div className="space-y-3 max-w-2xl">
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#1A56DB]" />
@@ -111,17 +111,17 @@ export function AboutSection() {
               </Label>
             </div>
 
-            <Display size="lg" className="text-white uppercase tracking-tight">
+            <Display size="lg" className="text-slate-900 dark:text-white uppercase tracking-tight">
               ABOUT
             </Display>
 
-            <Body size="lg" className="text-slate-300 max-w-xl leading-relaxed">
+            <Body size="lg" className="text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
               Background, engineering craft, and the principles that shape how I design and build software.
             </Body>
           </div>
 
-          <div className="flex items-center gap-3 text-xs text-slate-400">
-            <span className="px-2.5 py-1 rounded bg-white/[0.04] border border-white/[0.08] text-slate-300">
+          <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+            <span className="px-2.5 py-1 rounded bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300">
               Engineering &amp; Design
             </span>
           </div>
@@ -135,7 +135,7 @@ export function AboutSection() {
             <div className="w-full max-w-md lg:max-w-none">
               
               {/* Dignified Editorial Portrait Framing */}
-              <div className="relative group rounded-2xl overflow-hidden bg-[#0A0E16] border border-white/[0.12] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)]">
+              <div className="relative group rounded-2xl overflow-hidden bg-slate-100 dark:bg-[#0A0E16] border border-slate-300/80 dark:border-white/[0.12] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.12)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)]">
                 <div
                   id="about-portrait-anchor"
                   className="relative aspect-[4/5] sm:aspect-[3/4] lg:aspect-[4/5] w-full overflow-hidden transition-opacity duration-300"
@@ -159,25 +159,25 @@ export function AboutSection() {
 
                   {/* Restrained subtle dark gradient vignette at the base */}
                   <div
-                    className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#0B0F17]/80 via-transparent to-transparent"
+                    className="absolute inset-0 pointer-events-none bg-gradient-to-t from-slate-900/60 dark:from-[#0B0F17]/80 via-transparent to-transparent"
                     aria-hidden="true"
                   />
 
                   {/* Hairline inner border */}
                   <div
-                    className="absolute inset-0 pointer-events-none rounded-2xl ring-1 ring-inset ring-white/[0.08]"
+                    className="absolute inset-0 pointer-events-none rounded-2xl ring-1 ring-inset ring-black/10 dark:ring-white/[0.08]"
                     aria-hidden="true"
                   />
                 </div>
 
                 {/* Sub-Portrait Meta Banner */}
-                <div className="p-4 sm:p-5 bg-[#0E1420]/80 border-t border-white/[0.08] backdrop-blur-md space-y-2.5">
+                <div className="p-4 sm:p-5 bg-white/90 dark:bg-[#0E1420]/80 border-t border-slate-200 dark:border-white/[0.08] backdrop-blur-md space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="font-sans font-bold text-sm text-slate-100 uppercase tracking-wider">
+                    <span className="font-sans font-bold text-sm text-slate-900 dark:text-slate-100 uppercase tracking-wider">
                       {personalProfile.name}
                     </span>
-                    <span className="flex items-center gap-1.5 text-[10px] font-mono text-emerald-400">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="flex items-center gap-1.5 text-[10px] font-mono text-emerald-600 dark:text-emerald-400">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                       AVAILABLE
                     </span>
                   </div>
@@ -186,7 +186,7 @@ export function AboutSection() {
                     {personalProfile.professionalTitles.map((title, idx) => (
                       <span
                         key={idx}
-                        className="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-white/[0.04] border border-white/[0.08] text-slate-300"
+                        className="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300"
                       >
                         {title}
                       </span>
@@ -198,7 +198,7 @@ export function AboutSection() {
             </div>
 
             {/* Quick Alignment Note */}
-            <p className="text-[11px] text-slate-400 px-1">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 px-1">
               Seyon Tovisode · Personal Portfolio
             </p>
           </div>
@@ -210,21 +210,21 @@ export function AboutSection() {
             <GlassSurface
               variant="elevated"
               rounded="xl"
-              className="p-6 sm:p-8 space-y-4 border border-white/[0.08]"
+              className="p-6 sm:p-8 space-y-4 border border-slate-200 dark:border-white/[0.08]"
             >
-              <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/[0.06]">
                 <div className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#1A56DB]" />
-                  <span className="text-xs font-semibold tracking-wider text-[#60A5FA] uppercase">
+                  <span className="text-xs font-semibold tracking-wider text-[#1A56DB] dark:text-[#60A5FA] uppercase">
                     Background &amp; Focus
                   </span>
                 </div>
-                <span className="text-[10px] text-slate-400 uppercase">
+                <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase">
                   Profile
                 </span>
               </div>
 
-              <p className="text-sm sm:text-base text-slate-200 leading-relaxed font-sans">
+              <p className="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed font-sans">
                 {personalProfile.aboutMe.paragraph1}
               </p>
             </GlassSurface>
@@ -233,88 +233,88 @@ export function AboutSection() {
             <GlassSurface
               variant="base"
               rounded="xl"
-              className="p-6 sm:p-8 space-y-4 border border-white/[0.07]"
+              className="p-6 sm:p-8 space-y-4 border border-slate-200 dark:border-white/[0.07]"
             >
-              <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/[0.06]">
                 <div className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6]" />
-                  <span className="text-xs font-semibold tracking-wider text-slate-300 uppercase">
+                  <span className="text-xs font-semibold tracking-wider text-slate-700 dark:text-slate-300 uppercase">
                     Perspective &amp; Craft
                   </span>
                 </div>
-                <span className="text-[10px] text-slate-400 uppercase">
+                <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase">
                   Approach
                 </span>
               </div>
 
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-sans">
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
                 {personalProfile.aboutMe.paragraph2}
               </p>
             </GlassSurface>
 
             {/* Core Work Areas */}
             <div className="space-y-3 pt-2">
-              <span className="text-xs font-semibold tracking-wider text-slate-400 uppercase flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-slate-500" />
+              <span className="text-xs font-semibold tracking-wider text-slate-500 dark:text-slate-400 uppercase flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
                 Core Work Areas
               </span>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="p-3.5 rounded-lg bg-[#101522] border border-white/[0.06] flex items-start gap-3">
-                  <span className="font-mono text-xs text-[#60A5FA] font-bold mt-0.5">01</span>
+                <div className="p-3.5 rounded-lg bg-white dark:bg-[#101522] border border-slate-200 dark:border-white/[0.06] shadow-xs flex items-start gap-3">
+                  <span className="font-mono text-xs text-[#1A56DB] dark:text-[#60A5FA] font-bold mt-0.5">01</span>
                   <div>
-                    <h4 className="text-xs font-semibold text-slate-200 uppercase tracking-wide">
+                    <h4 className="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wide">
                       Web Applications
                     </h4>
-                    <p className="text-[11px] text-slate-400 mt-0.5">
+                    <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
                       Fast, responsive web applications built with clean architecture and solid state management.
                     </p>
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-lg bg-[#101522] border border-white/[0.06] flex items-start gap-3">
-                  <span className="font-mono text-xs text-[#60A5FA] font-bold mt-0.5">02</span>
+                <div className="p-3.5 rounded-lg bg-white dark:bg-[#101522] border border-slate-200 dark:border-white/[0.06] shadow-xs flex items-start gap-3">
+                  <span className="font-mono text-xs text-[#1A56DB] dark:text-[#60A5FA] font-bold mt-0.5">02</span>
                   <div>
-                    <h4 className="text-xs font-semibold text-slate-200 uppercase tracking-wide">
+                    <h4 className="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wide">
                       Mobile &amp; Responsive UI
                     </h4>
-                    <p className="text-[11px] text-slate-400 mt-0.5">
+                    <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
                       Interfaces that feel natural on handheld screens with smooth touch feedback.
                     </p>
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-lg bg-[#101522] border border-white/[0.06] flex items-start gap-3">
-                  <span className="font-mono text-xs text-[#60A5FA] font-bold mt-0.5">03</span>
+                <div className="p-3.5 rounded-lg bg-white dark:bg-[#101522] border border-slate-200 dark:border-white/[0.06] shadow-xs flex items-start gap-3">
+                  <span className="font-mono text-xs text-[#1A56DB] dark:text-[#60A5FA] font-bold mt-0.5">03</span>
                   <div>
-                    <h4 className="text-xs font-semibold text-slate-200 uppercase tracking-wide">
+                    <h4 className="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wide">
                       Dark-Mode UI Systems
                     </h4>
-                    <p className="text-[11px] text-slate-400 mt-0.5">
+                    <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
                       Restrained dark palettes, high typographic contrast, and consistent spatial rhythm.
                     </p>
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-lg bg-[#101522] border border-white/[0.06] flex items-start gap-3">
-                  <span className="font-mono text-xs text-[#60A5FA] font-bold mt-0.5">04</span>
+                <div className="p-3.5 rounded-lg bg-white dark:bg-[#101522] border border-slate-200 dark:border-white/[0.06] shadow-xs flex items-start gap-3">
+                  <span className="font-mono text-xs text-[#1A56DB] dark:text-[#60A5FA] font-bold mt-0.5">04</span>
                   <div>
-                    <h4 className="text-xs font-semibold text-slate-200 uppercase tracking-wide">
+                    <h4 className="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wide">
                       Visual Brand Identity
                     </h4>
-                    <p className="text-[11px] text-slate-400 mt-0.5">
+                    <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
                       Clear brand insignias, design guidelines, and cohesive visual presence.
                     </p>
                   </div>
                 </div>
 
-                <div className="sm:col-span-2 p-3.5 rounded-lg bg-[#101522] border border-white/[0.06] flex items-start gap-3">
-                  <span className="font-mono text-xs text-[#60A5FA] font-bold mt-0.5">05</span>
+                <div className="sm:col-span-2 p-3.5 rounded-lg bg-white dark:bg-[#101522] border border-slate-200 dark:border-white/[0.06] shadow-xs flex items-start gap-3">
+                  <span className="font-mono text-xs text-[#1A56DB] dark:text-[#60A5FA] font-bold mt-0.5">05</span>
                   <div>
-                    <h4 className="text-xs font-semibold text-slate-200 uppercase tracking-wide">
+                    <h4 className="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wide">
                       Applied AI Integrations
                     </h4>
-                    <p className="text-[11px] text-slate-400 mt-0.5">
+                    <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
                       Connecting models and intelligent pipelines directly into useful web workflows.
                     </p>
                   </div>
@@ -327,7 +327,7 @@ export function AboutSection() {
         </div>
 
         {/* WHAT I COMBINE: Restrained Exploratory Triad Interaction */}
-        <div className="pt-6 border-t border-white/[0.06] space-y-8">
+        <div className="pt-6 border-t border-slate-200/80 dark:border-white/[0.06] space-y-8">
           
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-1.5">
@@ -337,23 +337,23 @@ export function AboutSection() {
                   DISCIPLINES &amp; CRAFT
                 </Label>
               </div>
-              <Heading size="md" className="text-white">
+              <Heading size="md" className="text-slate-900 dark:text-white">
                 The Convergence of Code, Design &amp; Artificial Intelligence
               </Heading>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Interact with the three core disciplines to explore how each informs the others within my work.
               </p>
             </div>
 
             {/* Exploratory Mode Tabs */}
-            <div className="flex flex-wrap items-center gap-1.5 bg-[#0E1420] p-1.5 rounded-xl border border-white/[0.08] self-start sm:self-auto">
+            <div className="flex flex-wrap items-center gap-1.5 bg-slate-100 dark:bg-[#0E1420] p-1.5 rounded-xl border border-slate-200 dark:border-white/[0.08] self-start sm:self-auto">
               <button
                 type="button"
                 onClick={() => setActiveDiscipline('convergence')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 motion-spring cursor-pointer hover:-translate-y-0.5 active:translate-y-0 active:scale-95 ${
                   activeDiscipline === 'convergence'
                     ? 'bg-[#1A56DB] text-white shadow-[0_4px_16px_rgba(26,86,219,0.4)]'
-                    : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/80 dark:hover:bg-white/[0.04]'
                 }`}
               >
                 THE CONVERGENCE
@@ -365,7 +365,7 @@ export function AboutSection() {
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 motion-spring cursor-pointer hover:-translate-y-0.5 active:translate-y-0 active:scale-95 ${
                   activeDiscipline === 'code'
                     ? 'bg-[#1A56DB] text-white shadow-[0_4px_16px_rgba(26,86,219,0.4)]'
-                    : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/80 dark:hover:bg-white/[0.04]'
                 }`}
               >
                 CODE
@@ -377,7 +377,7 @@ export function AboutSection() {
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 motion-spring cursor-pointer hover:-translate-y-0.5 active:translate-y-0 active:scale-95 ${
                   activeDiscipline === 'design'
                     ? 'bg-[#1A56DB] text-white shadow-[0_4px_16px_rgba(26,86,219,0.4)]'
-                    : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/80 dark:hover:bg-white/[0.04]'
                 }`}
               >
                 DESIGN
@@ -389,7 +389,7 @@ export function AboutSection() {
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 motion-spring cursor-pointer hover:-translate-y-0.5 active:translate-y-0 active:scale-95 ${
                   activeDiscipline === 'ai'
                     ? 'bg-[#1A56DB] text-white shadow-[0_4px_16px_rgba(26,86,219,0.4)]'
-                    : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/80 dark:hover:bg-white/[0.04]'
                 }`}
               >
                 AI
@@ -401,7 +401,7 @@ export function AboutSection() {
           <GlassSurface
             variant="elevated"
             rounded="2xl"
-            className="p-6 sm:p-10 border border-white/[0.1] relative overflow-hidden"
+            className="p-6 sm:p-10 border border-slate-200 dark:border-white/[0.1] relative overflow-hidden"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               
@@ -560,52 +560,52 @@ export function AboutSection() {
               {/* Informational Output Lens for the Selected Discipline with smooth animated reveal */}
               <div key={currentDetail.id} className="lg:col-span-7 space-y-6 animate-reveal-up">
                 
-                <div className="space-y-1.5 pb-4 border-b border-white/[0.08]">
+                <div className="space-y-1.5 pb-4 border-b border-slate-200 dark:border-white/[0.08]">
                   <div className="flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#1A56DB]" />
-                    <span className="text-xs font-mono font-semibold text-[#60A5FA] uppercase tracking-wider">
+                    <span className="text-xs font-mono font-semibold text-[#1A56DB] dark:text-[#60A5FA] uppercase tracking-wider">
                       {currentDetail.role}
                     </span>
                   </div>
                   
-                  <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                  <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
                     {currentDetail.title}
                   </h3>
 
-                  <p className="text-xs text-slate-400 tracking-wide">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 tracking-wide">
                     {currentDetail.pillar}
                   </p>
                 </div>
 
                 {/* Focus Scope */}
                 <div className="space-y-1.5">
-                  <h4 className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+                  <h4 className="text-xs font-semibold text-slate-800 dark:text-slate-300 uppercase tracking-wider">
                     Primary Focus
                   </h4>
-                  <p className="text-sm text-slate-300 leading-relaxed">
+                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                     {currentDetail.focus}
                   </p>
                 </div>
 
                 {/* Synthesis Philosophy */}
                 <div className="space-y-1.5">
-                  <h4 className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+                  <h4 className="text-xs font-semibold text-slate-800 dark:text-slate-300 uppercase tracking-wider">
                     Perspective &amp; Approach
                   </h4>
-                  <p className="text-sm text-slate-300 leading-relaxed">
+                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                     {currentDetail.howIThink}
                   </p>
                 </div>
 
                 {/* Triad Intersection Points */}
                 <div className="space-y-2 pt-2">
-                  <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                  <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                     Key Principles
                   </h4>
                   <ul className="space-y-1.5">
                     {currentDetail.connections.map((point, i) => (
-                      <li key={i} className="flex items-start gap-2.5 text-xs text-slate-300">
-                        <span className="font-mono text-[#60A5FA] font-bold">↳</span>
+                      <li key={i} className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300">
+                        <span className="font-mono text-[#1A56DB] dark:text-[#60A5FA] font-bold">↳</span>
                         <span>{point}</span>
                       </li>
                     ))}

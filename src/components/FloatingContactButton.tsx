@@ -134,13 +134,13 @@ export function FloatingContactButton() {
         <div
           role="dialog"
           aria-label="Direct Contact Channels"
-          className="absolute bottom-14 right-0 mb-2 w-72 sm:w-80 rounded-2xl bg-[#0B0F17]/95 backdrop-blur-2xl border border-white/15 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.85)] space-y-3 animate-in fade-in zoom-in-95 duration-200"
+          className="absolute bottom-14 right-0 mb-2 w-72 sm:w-80 rounded-2xl bg-white/95 dark:bg-[#0B0F17]/95 backdrop-blur-2xl border border-slate-200 dark:border-white/15 p-4 shadow-xl dark:shadow-[0_20px_50px_rgba(0,0,0,0.85)] space-y-3 animate-in fade-in zoom-in-95 duration-200"
         >
           {/* Popover Header */}
-          <div className="flex items-center justify-between pb-2 border-b border-white/[0.08]">
+          <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-white/[0.08]">
             <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-[10px] font-mono font-bold tracking-[0.14em] text-slate-300 uppercase">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
+              <span className="text-[10px] font-mono font-bold tracking-[0.14em] text-slate-800 dark:text-slate-300 uppercase">
                 Contact Channels
               </span>
             </div>
@@ -148,7 +148,7 @@ export function FloatingContactButton() {
               type="button"
               onClick={() => setIsOpen(false)}
               aria-label="Close contact menu"
-              className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/[0.08] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#60A5FA] cursor-pointer"
+              className="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1A56DB] cursor-pointer"
             >
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -170,12 +170,12 @@ export function FloatingContactButton() {
                   rel={channel.isExternal ? 'noopener noreferrer' : undefined}
                   aria-label={channel.ariaLabel}
                   onClick={() => setIsOpen(false)}
-                  className={`group block p-3 rounded-xl border transition-all duration-200 motion-spring text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] hover:-translate-y-0.5 active:translate-y-0 ${
+                  className={`group block p-3 rounded-xl border transition-all duration-200 motion-spring text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A56DB] hover:-translate-y-0.5 active:translate-y-0 ${
                     isWhatsApp
-                      ? 'bg-emerald-950/25 border-emerald-500/35 hover:bg-emerald-900/35 hover:border-emerald-400/60 shadow-[0_4px_16px_rgba(16,185,129,0.15)] hover:shadow-[0_6px_20px_rgba(16,185,129,0.25)]'
+                      ? 'bg-emerald-50 dark:bg-emerald-950/25 border-emerald-200 dark:border-emerald-500/35 hover:bg-emerald-100 dark:hover:bg-emerald-900/35 hover:border-emerald-400/60 shadow-xs'
                       : isEmail
-                      ? 'bg-[#131B2B]/70 border-white/10 hover:border-[#60A5FA]/40 hover:bg-[#1A56DB]/20 hover:shadow-[0_6px_18px_rgba(26,86,219,0.25)]'
-                      : 'bg-[#0E1420]/60 border-white/[0.06] hover:border-white/20 hover:bg-[#131B2A] hover:shadow-[0_6px_18px_rgba(0,0,0,0.3)]'
+                      ? 'bg-blue-50/80 dark:bg-[#131B2B]/70 border-blue-200 dark:border-white/10 hover:border-blue-400 dark:hover:border-[#60A5FA]/40 hover:bg-blue-100 dark:hover:bg-[#1A56DB]/20 shadow-xs'
+                      : 'bg-slate-50 dark:bg-[#0E1420]/60 border-slate-200 dark:border-white/[0.06] hover:border-slate-300 dark:hover:border-white/20 hover:bg-slate-100 dark:hover:bg-[#131B2A] shadow-xs'
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -183,10 +183,10 @@ export function FloatingContactButton() {
                       <div
                         className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors ${
                           isWhatsApp
-                            ? 'bg-emerald-500/20 text-emerald-400 group-hover:bg-emerald-500/30'
+                            ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 group-hover:bg-emerald-500/30'
                             : isEmail
-                            ? 'bg-[#1A56DB]/20 text-[#60A5FA]'
-                            : 'bg-white/[0.05] text-slate-300 group-hover:text-white'
+                            ? 'bg-[#1A56DB]/15 text-[#1A56DB] dark:text-[#60A5FA]'
+                            : 'bg-slate-200/80 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white'
                         }`}
                       >
                         {renderChannelIcon(channel.type)}
@@ -195,25 +195,25 @@ export function FloatingContactButton() {
                         <div className="flex items-center gap-2">
                           <span
                             className={`font-sans font-bold text-xs uppercase tracking-wide ${
-                              isWhatsApp ? 'text-emerald-300' : 'text-slate-100 group-hover:text-white'
+                              isWhatsApp ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-900 dark:text-slate-100 group-hover:text-slate-900 dark:group-hover:text-white'
                             }`}
                           >
                             {channel.name}
                           </span>
                           {isWhatsApp && (
-                            <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold uppercase">
+                            <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30 font-semibold uppercase">
                               FASTEST
                             </span>
                           )}
                         </div>
-                        <span className="text-[10px] font-mono text-slate-400 block mt-0.5">
+                        <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 block mt-0.5">
                           {channel.statusNote}
                         </span>
                       </div>
                     </div>
 
                     <svg
-                      className="w-3.5 h-3.5 text-slate-400 group-hover:text-white group-hover:translate-x-0.5 transition-all"
+                      className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white group-hover:translate-x-0.5 transition-all"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -226,7 +226,7 @@ export function FloatingContactButton() {
             })}
           </div>
 
-          <p className="text-[10px] font-mono text-slate-500 text-center pt-1">
+          <p className="text-[10px] font-mono text-slate-500 dark:text-slate-400 text-center pt-1">
             Seyon Tovisode · Direct Communication
           </p>
         </div>
@@ -238,24 +238,24 @@ export function FloatingContactButton() {
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
         aria-label="Open contact options"
-        className={`group relative h-10 px-4 rounded-full bg-[#0B0F17]/90 backdrop-blur-xl border flex items-center gap-2.5 shadow-[0_10px_30px_rgba(0,0,0,0.6)] cursor-pointer select-none transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] active:scale-95 ${
+        className={`group relative h-10 px-4 rounded-full bg-white/95 dark:bg-[#0B0F17]/90 backdrop-blur-xl border flex items-center gap-2.5 shadow-md dark:shadow-[0_10px_30px_rgba(0,0,0,0.6)] cursor-pointer select-none transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A56DB] dark:focus-visible:ring-[#60A5FA] active:scale-95 ${
           isOpen
-            ? 'border-[#60A5FA] bg-[#131B2B] text-white ring-2 ring-[#60A5FA]/20'
+            ? 'border-[#1A56DB] dark:border-[#60A5FA] bg-blue-50 dark:bg-[#131B2B] text-slate-900 dark:text-white ring-2 ring-[#1A56DB]/20 dark:ring-[#60A5FA]/20'
             : isGlitching
-            ? 'border-cyan-400/80 bg-[#141F32] translate-x-[1px] shadow-[1px_0_0_rgba(96,165,250,0.6),-1px_0_0_rgba(244,63,94,0.4)]'
-            : 'border-white/15 hover:border-white/30 hover:bg-[#131B2A] text-slate-200 hover:text-white'
+            ? 'border-blue-500 dark:border-cyan-400/80 bg-blue-50/90 dark:bg-[#141F32] translate-x-[1px]'
+            : 'border-slate-300 dark:border-white/15 hover:border-slate-400 dark:hover:border-white/30 hover:bg-slate-50 dark:hover:bg-[#131B2A] text-slate-800 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white'
         }`}
       >
         {/* Availability Active Indicator */}
         <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60" />
+          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
         </span>
 
         {/* Glitch Identity Label */}
         <span
           className={`font-mono text-xs font-bold tracking-wider uppercase transition-colors ${
-            isGlitching ? 'text-cyan-300' : 'text-slate-100 group-hover:text-white'
+            isGlitching ? 'text-[#1A56DB] dark:text-cyan-300' : 'text-slate-900 dark:text-slate-100 group-hover:text-slate-900 dark:group-hover:text-white'
           }`}
         >
           {isGlitching ? 'CON—TACT' : 'CONTACT'}
@@ -263,7 +263,7 @@ export function FloatingContactButton() {
 
         {/* Small Directional Icon */}
         <svg
-          className={`w-3.5 h-3.5 text-slate-400 group-hover:text-white transition-transform duration-200 ${
+          className={`w-3.5 h-3.5 text-slate-500 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition-transform duration-200 ${
             isOpen ? 'rotate-180' : ''
           }`}
           fill="none"
@@ -272,14 +272,6 @@ export function FloatingContactButton() {
         >
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
         </svg>
-
-        {/* Very subtle micro scan-line highlight during glitch */}
-        {isGlitching && !prefersReducedMotion && (
-          <span
-            className="absolute inset-0 rounded-full pointer-events-none bg-gradient-to-r from-transparent via-cyan-400/10 to-transparent mix-blend-overlay"
-            aria-hidden="true"
-          />
-        )}
       </button>
     </div>
   );
