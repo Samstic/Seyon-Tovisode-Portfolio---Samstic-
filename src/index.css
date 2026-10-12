@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #0B0F17;
+    --surface-glass: rgba(14, 20, 32, 0.7);
+    --surface-border: rgba(255, 255, 255, 0.07);
+    --primary-cobalt: #1A56DB;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: #0B0F17;
+    color: #DFE2EE;
+    overflow-x: hidden;
+  }
+}
+
+.font-serif {
+  font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0F17;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Respect user's reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Master Motion System Keyframes */
+@keyframes ambientBreathe {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 0.04;
+  }
+  50% {
+    transform: scale(1.15) translate3d(2%, -3%, 0);
+    opacity: 0.075;
+  }
+  100% {
+    transform: scale(0.95) translate3d(-2%, 2%, 0);
+    opacity: 0.045;
+  }
+}
+
+@keyframes beamStream {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes pulseHalo {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes revealSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes maskRevealUp {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translate3d(0, 20px, 0);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes maskRevealWipeLeft {
+  from {
+    clip-path: inset(0 100% 0 0 round 12px);
+    opacity: 0.3;
+    transform: scale(0.96) translate3d(-10px, 0, 0);
+  }
+  to {
+    clip-path: inset(0 0% 0 0 round 12px);
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes maskRevealWipeRight {
+  from {
+    clip-path: inset(0 0 0 100% round 12px);
+    opacity: 0.3;
+    transform: scale(0.96) translate3d(10px, 0, 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0% round 12px);
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes maskRevealCenter {
+  from {
+    clip-path: circle(0% at 50% 50%);
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    clip-path: circle(100% at 50% 50%);
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmerGleam {
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(250%) skewX(-20deg);
+  }
+}
+
+.animate-ambient-breathe {
+  animation: ambientBreathe 14s ease-in-out infinite;
+}
+
+.animate-ambient-breathe-delayed {
+  animation: ambientBreathe 18s ease-in-out infinite;
+  animation-delay: -7s;
+}
+
+.animate-beam-stream {
+  animation: beamStream 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+.animate-pulse-halo {
+  animation: pulseHalo 3s ease-in-out infinite;
+}
+
+.animate-reveal-up {
+  animation: revealSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-mask-up {
+  animation: maskRevealUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-mask-wipe-left {
+  animation: maskRevealWipeLeft 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-mask-wipe-right {
+  animation: maskRevealWipeRight 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-mask-center {
+  animation: maskRevealCenter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Custom interactive spring-like easing class */
+.motion-spring {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Cinematic scroll reveal container utilities */
+.reveal-init-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-settled {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translate3d(0, 0, 0) scale(1) !important;
+}
