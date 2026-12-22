@@ -1,0 +1,20 @@
+.scroll-reveal {
+  margin: 0;
+  display: block;
+  transform-origin: 0% 50%;
+}
+
+.scroll-reveal-text {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+
+.scroll-reveal .word {
+  display: inline-block;
+  will-change: opacity, filter;
+  white-space: pre-wrap;
+}

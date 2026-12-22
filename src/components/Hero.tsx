@@ -4,6 +4,8 @@ import { Button } from './Button';
 import { ImageContainer } from './ImageContainer';
 import { GlassSurface } from './GlassSurface';
 import { Display, Heading, Body, Label } from './Typography';
+import { ScrollReveal } from './ui/ScrollReveal';
+import { HoloCard } from './ui/HoloCard';
 
 interface HeroProps {
   onExploreClick: () => void;
@@ -97,9 +99,12 @@ export function Hero({ onExploreClick, onContactClick }: HeroProps) {
 
             {/* Authoritative Introductory Statement (Exact User Copy - Paragraph 1) */}
             <div className="border-l-2 border-[#1A56DB] pl-4 sm:pl-5 py-1 animate-reveal-up" style={{ animationDelay: '300ms' }}>
-              <Body size="lg" className="text-slate-700 dark:text-slate-200 leading-relaxed max-w-xl">
+              <ScrollReveal
+                as="p"
+                textClassName="text-slate-700 dark:text-slate-200 leading-relaxed max-w-xl text-base sm:text-lg block"
+              >
                 {personalProfile.aboutMe.paragraph1}
-              </Body>
+              </ScrollReveal>
             </div>
 
             {/* Primary & Secondary Call to Actions */}
@@ -138,29 +143,38 @@ export function Hero({ onExploreClick, onContactClick }: HeroProps) {
 
             {/* About Me Preview / Working Philosophy */}
             <div className="pt-2 animate-reveal-up" style={{ animationDelay: '500ms' }}>
-              <GlassSurface
-                variant="subtle"
-                rounded="lg"
-                className="p-4 sm:p-5 border border-slate-200/90 dark:border-white/[0.06] bg-slate-100/90 dark:bg-[#0E131E]/60 hover:border-slate-300 dark:hover:border-white/[0.12] transition-all duration-200 shadow-sm"
+              <HoloCard
+                preset="cosmos"
+                intensity={0.4}
+                tiltMax={6}
+                shadow={false}
+                radius={12}
+                className="w-full"
               >
-                <div className="flex items-center gap-2 mb-2 text-slate-500 dark:text-slate-400">
-                  <span className="text-[11px] font-semibold tracking-wider uppercase text-slate-700 dark:text-slate-300">
-                    Working Philosophy
-                  </span>
-                </div>
-                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                  {personalProfile.aboutMe.paragraph2}
-                </p>
-                <div className="mt-3 pt-2 border-t border-slate-200/80 dark:border-white/[0.04] flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-                  <span>Seyon Tovisode</span>
-                  <a
-                    href="#about"
-                    className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors cursor-pointer"
-                  >
-                    Read more in About ↳
-                  </a>
-                </div>
-              </GlassSurface>
+                <GlassSurface
+                  variant="subtle"
+                  rounded="lg"
+                  className="p-4 sm:p-5 border border-slate-200/90 dark:border-white/[0.06] bg-slate-100/90 dark:bg-[#0E131E]/80 hover:border-slate-300 dark:hover:border-white/[0.12] transition-all duration-200 shadow-sm"
+                >
+                  <div className="flex items-center gap-2 mb-2 text-slate-500 dark:text-slate-400">
+                    <span className="text-[11px] font-semibold tracking-wider uppercase text-slate-700 dark:text-slate-300">
+                      Working Philosophy
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {personalProfile.aboutMe.paragraph2}
+                  </p>
+                  <div className="mt-3 pt-2 border-t border-slate-200/80 dark:border-white/[0.04] flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                    <span>Seyon Tovisode</span>
+                    <a
+                      href="#about"
+                      className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors cursor-pointer"
+                    >
+                      Read more in About ↳
+                    </a>
+                  </div>
+                </GlassSurface>
+              </HoloCard>
             </div>
 
             {/* Core Competencies Footnote (Unboxed clean metadata) */}

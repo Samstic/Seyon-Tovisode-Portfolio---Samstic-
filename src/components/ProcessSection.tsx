@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { PROCESS_STAGES, METHODOLOGY_SYNTHESIS, ProcessStage } from '../data/process';
 import { GlassSurface } from './GlassSurface';
 import { Display, Heading, Body, Label } from './Typography';
+import { ScrollReveal } from './ui/ScrollReveal';
+import { HoloCard } from './ui/HoloCard';
 
 export function ProcessSection() {
   const [activeStageId, setActiveStageId] = useState<string>('idea');
@@ -71,31 +73,40 @@ export function ProcessSection() {
               </Label>
             </div>
 
-            <Display size="lg" className="text-slate-900 dark:text-white uppercase tracking-tight">
+            <ScrollReveal as="h2" textClassName="text-slate-900 dark:text-white uppercase tracking-tight text-3xl sm:text-4xl lg:text-5xl font-extrabold font-sans block">
               HOW I WORK
-            </Display>
+            </ScrollReveal>
 
-            <Body size="lg" className="text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
+            <ScrollReveal as="p" textClassName="text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed text-base sm:text-lg block">
               How ideas move from initial intent and user flow into clean code, typographic polish, and multi-device testing.
-            </Body>
+            </ScrollReveal>
           </div>
 
           {/* Philosophy Card */}
           <div className="self-start lg:self-end">
-            <div className="p-3 sm:p-4 rounded-xl bg-white dark:bg-[#101522] border border-slate-200 dark:border-white/[0.07] max-w-md shadow-sm">
-              <div className="flex items-center gap-2 mb-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#1A56DB] dark:bg-blue-400" />
-                <span className="text-[10px] font-semibold tracking-wider text-slate-700 dark:text-slate-300 uppercase">
-                  Working Philosophy
-                </span>
+            <HoloCard
+              preset="glitter"
+              intensity={0.4}
+              tiltMax={6}
+              shadow={false}
+              radius={12}
+              className="max-w-md"
+            >
+              <div className="p-3 sm:p-4 rounded-xl bg-white/95 dark:bg-[#101522]/95 border border-slate-200 dark:border-white/[0.07] shadow-sm">
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#1A56DB] dark:bg-blue-400" />
+                  <span className="text-[10px] font-semibold tracking-wider text-slate-700 dark:text-slate-300 uppercase">
+                    Working Philosophy
+                  </span>
+                </div>
+                <p className="text-xs font-mono font-medium text-[#1A56DB] dark:text-[#60A5FA] tracking-wide">
+                  {METHODOLOGY_SYNTHESIS.equation}
+                </p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                  {METHODOLOGY_SYNTHESIS.caption}
+                </p>
               </div>
-              <p className="text-xs font-mono font-medium text-[#1A56DB] dark:text-[#60A5FA] tracking-wide">
-                {METHODOLOGY_SYNTHESIS.equation}
-              </p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                {METHODOLOGY_SYNTHESIS.caption}
-              </p>
-            </div>
+            </HoloCard>
           </div>
         </div>
 
@@ -113,74 +124,85 @@ export function ProcessSection() {
               const isPast = idx < currentIndex;
 
               return (
-                <button
+                <HoloCard
                   key={stage.id}
-                  type="button"
-                  role="tab"
-                  id={`tab-${stage.id}`}
-                  aria-selected={isActive}
-                  aria-controls={`panel-${stage.id}`}
-                  tabIndex={0}
-                  onClick={() => setActiveStageId(stage.id)}
-                  className={`group relative text-left p-3.5 sm:p-4 rounded-xl border transition-all duration-300 motion-spring cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] hover:-translate-y-1 active:translate-y-0 ${
-                    isActive
-                      ? 'bg-blue-50 dark:bg-[#131B2B] border-blue-500 dark:border-[#60A5FA]/70 shadow-sm dark:shadow-[0_10px_28px_rgba(26,86,219,0.3)] ring-1 ring-blue-500/30 dark:ring-[#60A5FA]/50 scale-[1.02]'
-                      : isPast
-                      ? 'bg-white dark:bg-[#0E1420]/60 border-slate-200 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/[0.2] hover:bg-slate-50 dark:hover:bg-[#0E1420]/90 shadow-xs'
-                      : 'bg-slate-50/60 dark:bg-[#0A0E17]/40 border-slate-200/80 dark:border-white/[0.04] hover:border-slate-300 dark:hover:border-white/[0.15] hover:bg-white dark:hover:bg-[#0E1420]/60'
-                  }`}
+                  preset="rainbow"
+                  intensity={isActive ? 0.75 : 0.4}
+                  glare={0.35}
+                  tiltMax={7}
+                  hoverScale={1.02}
+                  shadow={false}
+                  radius={12}
+                  className="w-full h-full"
                 >
-                  {/* Top Meta Line: Step Number + Indicator */}
-                  <div className="flex items-center justify-between mb-2">
-                    <span
-                      className={`text-[11px] font-mono font-bold transition-colors ${
-                        isActive
-                          ? 'text-[#1A56DB] dark:text-[#60A5FA]'
-                          : isPast
-                          ? 'text-slate-500 dark:text-slate-400'
-                          : 'text-slate-400 dark:text-slate-600'
+                  <button
+                    type="button"
+                    role="tab"
+                    id={`tab-${stage.id}`}
+                    aria-selected={isActive}
+                    aria-controls={`panel-${stage.id}`}
+                    tabIndex={0}
+                    onClick={() => setActiveStageId(stage.id)}
+                    className={`group relative w-full h-full text-left p-3.5 sm:p-4 rounded-xl border transition-all duration-300 motion-spring cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] ${
+                      isActive
+                        ? 'bg-blue-50/90 dark:bg-[#131B2B] border-blue-500 dark:border-[#60A5FA]/70 shadow-sm dark:shadow-[0_10px_28px_rgba(26,86,219,0.3)] ring-1 ring-blue-500/30 dark:ring-[#60A5FA]/50 scale-[1.02]'
+                        : isPast
+                        ? 'bg-white/95 dark:bg-[#0E1420]/80 border-slate-200 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/[0.2] hover:bg-slate-50 dark:hover:bg-[#0E1420]/90 shadow-xs'
+                        : 'bg-slate-50/80 dark:bg-[#0A0E17]/60 border-slate-200/80 dark:border-white/[0.04] hover:border-slate-300 dark:hover:border-white/[0.15] hover:bg-white dark:hover:bg-[#0E1420]/80'
+                    }`}
+                  >
+                    {/* Top Meta Line: Step Number + Indicator */}
+                    <div className="flex items-center justify-between mb-2">
+                      <span
+                        className={`text-[11px] font-mono font-bold transition-colors ${
+                          isActive
+                            ? 'text-[#1A56DB] dark:text-[#60A5FA]'
+                            : isPast
+                            ? 'text-slate-500 dark:text-slate-400'
+                            : 'text-slate-400 dark:text-slate-600'
+                        }`}
+                      >
+                        {stage.stepNumber}
+                      </span>
+
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
+                          isActive
+                            ? 'bg-[#1A56DB] dark:bg-[#60A5FA] ring-4 ring-blue-500/20 dark:ring-[#60A5FA]/30 scale-125 shadow-[0_0_8px_rgba(26,86,219,0.8)]'
+                            : isPast
+                            ? 'bg-slate-400'
+                            : 'bg-slate-300 dark:bg-white/[0.1]'
+                        }`}
+                      />
+                    </div>
+
+                    {/* Stage Title */}
+                    <div
+                      className={`font-sans font-bold text-sm sm:text-base tracking-tight uppercase transition-colors ${
+                        isActive ? 'text-slate-900 dark:text-white' : 'text-slate-700 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white'
                       }`}
                     >
-                      {stage.stepNumber}
-                    </span>
+                      {stage.title}
+                    </div>
 
-                    <span
-                      className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
-                        isActive
-                          ? 'bg-[#1A56DB] dark:bg-[#60A5FA] ring-4 ring-blue-500/20 dark:ring-[#60A5FA]/30 scale-125 shadow-[0_0_8px_rgba(26,86,219,0.8)]'
-                          : isPast
-                          ? 'bg-slate-400'
-                          : 'bg-slate-300 dark:bg-white/[0.1]'
-                      }`}
-                    />
-                  </div>
-
-                  {/* Stage Title */}
-                  <div
-                    className={`font-sans font-bold text-sm sm:text-base tracking-tight uppercase transition-colors ${
-                      isActive ? 'text-slate-900 dark:text-white' : 'text-slate-700 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white'
-                    }`}
-                  >
-                    {stage.title}
-                  </div>
-
-                  {/* Progression Tag */}
-                  <div
-                    className={`text-[10px] font-mono uppercase tracking-wider mt-0.5 transition-colors ${
-                      isActive ? 'text-slate-600 dark:text-slate-300' : 'text-slate-400 dark:text-slate-500'
-                    }`}
-                  >
-                    {stage.progressionLabel}
-                  </div>
-
-                  {/* Active Underline Notch with glowing aura */}
-                  {isActive && (
+                    {/* Progression Tag */}
                     <div
-                      className="absolute bottom-0 left-3 right-3 h-[2px] bg-[#1A56DB] dark:bg-[#60A5FA] rounded-full shadow-[0_0_8px_rgba(26,86,219,0.8)]"
-                      aria-hidden="true"
-                    />
-                  )}
-                </button>
+                      className={`text-[10px] font-mono uppercase tracking-wider mt-0.5 transition-colors ${
+                        isActive ? 'text-slate-600 dark:text-slate-300' : 'text-slate-400 dark:text-slate-500'
+                      }`}
+                    >
+                      {stage.progressionLabel}
+                    </div>
+
+                    {/* Active Underline Notch with glowing aura */}
+                    {isActive && (
+                      <div
+                        className="absolute bottom-0 left-3 right-3 h-[2px] bg-[#1A56DB] dark:bg-[#60A5FA] rounded-full shadow-[0_0_8px_rgba(26,86,219,0.8)]"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </button>
+                </HoloCard>
               );
             })}
           </div>

@@ -9,6 +9,8 @@ import {
 } from '../data/capabilities';
 import { GlassSurface } from './GlassSurface';
 import { Display, Heading, Body, Label } from './Typography';
+import { ScrollReveal } from './ui/ScrollReveal';
+import { HoloCard } from './ui/HoloCard';
 
 function renderCapabilityIcon(id: string) {
   switch (id) {
@@ -141,13 +143,13 @@ export function CapabilitiesSection() {
               </Label>
             </div>
             
-            <Display size="lg" className="text-slate-900 dark:text-white uppercase tracking-tight">
+            <ScrollReveal as="h2" textClassName="text-slate-900 dark:text-white uppercase tracking-tight text-3xl sm:text-4xl lg:text-5xl font-extrabold font-sans block">
               WHAT I DO
-            </Display>
+            </ScrollReveal>
             
-            <Body size="lg" className="text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
+            <ScrollReveal as="p" textClassName="text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed text-base sm:text-lg block">
               Design services, full-stack software engineering, and the technical toolchain used to craft resilient digital products.
-            </Body>
+            </ScrollReveal>
           </div>
 
           {/* Quick Explanatory Filter Indicator */}
@@ -210,55 +212,67 @@ export function CapabilitiesSection() {
             {displayedCapabilities.map((cap) => {
               const isActive = activeCapabilityId === cap.id;
               return (
-                <button
+                <HoloCard
                   key={cap.id}
-                  onClick={() => handleCapabilityToggle(cap.id)}
-                  aria-pressed={isActive}
-                  className={`group text-left p-4 sm:p-5 rounded-xl transition-all duration-200 cursor-pointer border flex flex-col justify-between min-h-[185px] hover:-translate-y-0.5 active:translate-y-0 shadow-sm ${
-                    isActive
-                      ? 'bg-blue-50/80 dark:bg-[#151D2C] border-blue-500/60 dark:border-blue-500/60 shadow-md ring-1 ring-blue-500/40'
-                      : 'bg-white dark:bg-[#101522] hover:bg-slate-50 dark:hover:bg-[#141C2B] border-slate-200 dark:border-white/[0.07] hover:border-slate-300 dark:hover:border-white/[0.18]'
-                  }`}
+                  preset="shards"
+                  intensity={isActive ? 0.75 : 0.45}
+                  glare={0.35}
+                  tiltMax={8}
+                  hoverScale={1.02}
+                  shadow={false}
+                  radius={12}
+                  className="w-full h-full"
                 >
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleCapabilityToggle(cap.id)}
+                    aria-pressed={isActive}
+                    className={`group w-full h-full text-left p-4 sm:p-5 rounded-xl transition-all duration-200 cursor-pointer border flex flex-col justify-between min-h-[185px] shadow-sm ${
+                      isActive
+                        ? 'bg-blue-50/90 dark:bg-[#151D2C] border-blue-500/60 dark:border-blue-500/60 shadow-md ring-1 ring-blue-500/40'
+                        : 'bg-white/95 dark:bg-[#101522]/95 hover:bg-slate-50 dark:hover:bg-[#141C2B] border-slate-200 dark:border-white/[0.07] hover:border-slate-300 dark:hover:border-white/[0.18]'
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-3">
+                        <div className="flex items-center gap-2">
+                          <span
+                            className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors ${
+                              isActive
+                                ? 'bg-[#1A56DB] text-white'
+                                : 'bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 group-hover:text-white group-hover:bg-[#1A56DB]'
+                            }`}
+                          >
+                            {renderCapabilityIcon(cap.id)}
+                          </span>
+                          <span className="text-[10px] font-semibold tracking-wider uppercase text-slate-500 dark:text-slate-400">
+                            {cap.category === 'design' ? 'Design' : 'Engineering'}
+                          </span>
+                        </div>
                         <span
-                          className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors ${
+                          className={`w-2 h-2 rounded-full transition-all duration-200 ${
                             isActive
-                              ? 'bg-[#1A56DB] text-white'
-                              : 'bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 group-hover:text-white group-hover:bg-[#1A56DB]'
+                              ? 'bg-[#1A56DB] dark:bg-[#60A5FA] shadow-[0_0_6px_rgba(26,86,219,0.6)]'
+                              : 'bg-slate-300 dark:bg-slate-700'
                           }`}
-                        >
-                          {renderCapabilityIcon(cap.id)}
-                        </span>
-                        <span className="text-[10px] font-semibold tracking-wider uppercase text-slate-500 dark:text-slate-400">
-                          {cap.category === 'design' ? 'Design' : 'Engineering'}
-                        </span>
+                        />
                       </div>
-                      <span
-                        className={`w-2 h-2 rounded-full transition-all duration-200 ${
-                          isActive
-                            ? 'bg-[#1A56DB] dark:bg-[#60A5FA] shadow-[0_0_6px_rgba(26,86,219,0.6)]'
-                            : 'bg-slate-300 dark:bg-slate-700'
-                        }`}
-                      />
+                      <h3 className="font-sans font-bold text-sm sm:text-base text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-[#1A56DB] dark:group-hover:text-white transition-colors">
+                        {cap.name}
+                      </h3>
+                      <p className="font-sans text-xs text-slate-600 dark:text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                        {cap.subtitle}
+                      </p>
                     </div>
-                    <h3 className="font-sans font-bold text-sm sm:text-base text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-[#1A56DB] dark:group-hover:text-white transition-colors">
-                      {cap.name}
-                    </h3>
-                    <p className="font-sans text-xs text-slate-600 dark:text-slate-400 mt-1 line-clamp-2 leading-relaxed">
-                      {cap.subtitle}
-                    </p>
-                  </div>
 
-                  <div className="mt-4 pt-2.5 border-t border-slate-100 dark:border-white/[0.06] flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-                    <span>{cap.associatedTechIds.length} Tools</span>
-                    <span className="text-[#1A56DB] dark:text-[#60A5FA] group-hover:translate-x-0.5 transition-transform duration-200 font-medium">
-                      {isActive ? 'Deselect' : 'Inspect →'}
-                    </span>
-                  </div>
-                </button>
+                    <div className="mt-4 pt-2.5 border-t border-slate-100 dark:border-white/[0.06] flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                      <span>{cap.associatedTechIds.length} Tools</span>
+                      <span className="text-[#1A56DB] dark:text-[#60A5FA] group-hover:translate-x-0.5 transition-transform duration-200 font-medium">
+                        {isActive ? 'Deselect' : 'Inspect →'}
+                      </span>
+                    </div>
+                  </button>
+                </HoloCard>
               );
             })}
           </div>
@@ -328,13 +342,13 @@ export function CapabilitiesSection() {
                 </span>
               </div>
               
-              <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+              <ScrollReveal as="h3" textClassName="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight block">
                 Design Tools &amp; Workflow
-              </h3>
+              </ScrollReveal>
               
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-sans max-w-xl">
+              <ScrollReveal as="p" textClassName="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-sans max-w-xl block">
                 Every design starts with an idea. I use a combination of creative tools and visual research to develop concepts, explore different directions, and bring designs to life.
-              </p>
+              </ScrollReveal>
             </div>
 
             <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 self-start lg:self-end">

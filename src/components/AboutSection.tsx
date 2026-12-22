@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { personalProfile } from '../data/portfolio';
 import { GlassSurface } from './GlassSurface';
 import { Display, Heading, Body, Label } from './Typography';
+import { ScrollReveal } from './ui/ScrollReveal';
+import { HoloCard } from './ui/HoloCard';
 
 type DisciplineId = 'convergence' | 'code' | 'design' | 'ai';
 
@@ -111,13 +113,13 @@ export function AboutSection() {
               </Label>
             </div>
 
-            <Display size="lg" className="text-slate-900 dark:text-white uppercase tracking-tight">
+            <ScrollReveal as="h2" textClassName="text-slate-900 dark:text-white uppercase tracking-tight text-3xl sm:text-4xl lg:text-5xl font-extrabold font-sans block">
               ABOUT
-            </Display>
+            </ScrollReveal>
 
-            <Body size="lg" className="text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
+            <ScrollReveal as="p" textClassName="text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed text-base sm:text-lg block">
               Background, engineering craft, and the principles that shape how I design and build software.
-            </Body>
+            </ScrollReveal>
           </div>
 
           <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
@@ -207,50 +209,68 @@ export function AboutSection() {
           <div className="lg:col-span-7 space-y-8">
             
             {/* Background & Focus Card */}
-            <GlassSurface
-              variant="elevated"
-              rounded="xl"
-              className="p-6 sm:p-8 space-y-4 border border-slate-200 dark:border-white/[0.08]"
+            <HoloCard
+              preset="cosmos"
+              intensity={0.4}
+              tiltMax={5}
+              shadow={false}
+              radius={14}
+              className="w-full"
             >
-              <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/[0.06]">
-                <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#1A56DB]" />
-                  <span className="text-xs font-semibold tracking-wider text-[#1A56DB] dark:text-[#60A5FA] uppercase">
-                    Background &amp; Focus
+              <GlassSurface
+                variant="elevated"
+                rounded="xl"
+                className="p-6 sm:p-8 space-y-4 border border-slate-200 dark:border-white/[0.08]"
+              >
+                <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/[0.06]">
+                  <div className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#1A56DB]" />
+                    <span className="text-xs font-semibold tracking-wider text-[#1A56DB] dark:text-[#60A5FA] uppercase">
+                      Background &amp; Focus
+                    </span>
+                  </div>
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase">
+                    Profile
                   </span>
                 </div>
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase">
-                  Profile
-                </span>
-              </div>
 
-              <p className="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed font-sans">
-                {personalProfile.aboutMe.paragraph1}
-              </p>
-            </GlassSurface>
+                <p className="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed font-sans">
+                  {personalProfile.aboutMe.paragraph1}
+                </p>
+              </GlassSurface>
+            </HoloCard>
 
             {/* Perspective & Craft Card */}
-            <GlassSurface
-              variant="base"
-              rounded="xl"
-              className="p-6 sm:p-8 space-y-4 border border-slate-200 dark:border-white/[0.07]"
+            <HoloCard
+              preset="gold"
+              intensity={0.4}
+              tiltMax={5}
+              shadow={false}
+              radius={14}
+              className="w-full"
             >
-              <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/[0.06]">
-                <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6]" />
-                  <span className="text-xs font-semibold tracking-wider text-slate-700 dark:text-slate-300 uppercase">
-                    Perspective &amp; Craft
+              <GlassSurface
+                variant="base"
+                rounded="xl"
+                className="p-6 sm:p-8 space-y-4 border border-slate-200 dark:border-white/[0.07]"
+              >
+                <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/[0.06]">
+                  <div className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6]" />
+                    <span className="text-xs font-semibold tracking-wider text-slate-700 dark:text-slate-300 uppercase">
+                      Perspective &amp; Craft
+                    </span>
+                  </div>
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase">
+                    Approach
                   </span>
                 </div>
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase">
-                  Approach
-                </span>
-              </div>
 
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-                {personalProfile.aboutMe.paragraph2}
-              </p>
-            </GlassSurface>
+                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
+                  {personalProfile.aboutMe.paragraph2}
+                </p>
+              </GlassSurface>
+            </HoloCard>
 
             {/* Core Work Areas */}
             <div className="space-y-3 pt-2">

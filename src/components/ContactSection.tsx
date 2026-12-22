@@ -4,6 +4,8 @@ import { personalProfile } from '../data/portfolio';
 import { GlassSurface } from './GlassSurface';
 import { Button } from './Button';
 import { Display, Heading, Body, Label } from './Typography';
+import { ScrollReveal } from './ui/ScrollReveal';
+import { HoloCard } from './ui/HoloCard';
 
 export function ContactSection() {
   const [isInteractionOpen, setIsInteractionOpen] = useState(true);
@@ -203,13 +205,13 @@ export function ContactSection() {
               </Label>
             </div>
 
-            <Display size="lg" className="text-slate-900 dark:text-white uppercase tracking-tight">
+            <ScrollReveal as="h2" textClassName="text-slate-900 dark:text-white uppercase tracking-tight text-3xl sm:text-4xl lg:text-5xl font-extrabold font-sans block">
               {CONTACT_CONFIG.headline}
-            </Display>
+            </ScrollReveal>
 
-            <Body size="lg" className="text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
+            <ScrollReveal as="p" textClassName="text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed text-base sm:text-lg block">
               {CONTACT_CONFIG.subheadline}
-            </Body>
+            </ScrollReveal>
           </div>
 
           {/* Availability Status Badge */}

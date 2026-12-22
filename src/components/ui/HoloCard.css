@@ -1,0 +1,122 @@
+.holo-card {
+  --hc-w: 100%;
+  --hc-ratio: auto;
+  --hc-radius: 16px;
+  position: relative;
+  display: block;
+  width: var(--hc-w);
+  max-width: 100%;
+  border-radius: var(--hc-radius);
+  outline: none;
+  touch-action: pan-y;
+  perspective: 1100px;
+}
+
+.holo-card[data-flippable] {
+  cursor: pointer;
+}
+
+.holo-card[data-flippable]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 6px;
+}
+
+.holo-card__shadow {
+  position: absolute;
+  inset: 5% 5% -3%;
+  border-radius: var(--hc-radius);
+  background: rgba(0, 0, 0, 0.28);
+  filter: blur(24px);
+  pointer-events: none;
+  will-change: transform;
+  z-index: 0;
+  transition: opacity 0.3s ease;
+}
+
+.dark .holo-card__shadow {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.holo-card__rotor {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--hc-radius);
+  transform-style: preserve-3d;
+  will-change: transform;
+  z-index: 1;
+}
+
+.holo-card__face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--hc-radius);
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.holo-card__face--back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+.holo-card__content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  border-radius: var(--hc-radius);
+  pointer-events: auto;
+}
+
+.holo-card__face img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  z-index: 1;
+}
+
+.holo-card__face canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: color-dodge;
+  transition: opacity 0.35s ease;
+  border-radius: var(--hc-radius);
+}
+
+.holo-card:hover .holo-card__face canvas,
+.holo-card[data-active='true'] .holo-card__face canvas {
+  opacity: 0.85;
+}
+
+.holo-card[data-ready] .holo-card__face canvas {
+  /* Subtle ambient shimmer when idle */
+  opacity: 0.45;
+}
+
+.holo-card[data-ready]:hover .holo-card__face canvas {
+  opacity: 0.95;
+}
+
+/* Light mode blend tuning */
+html:not(.dark) .holo-card__face canvas {
+  mix-blend-mode: multiply;
+  opacity: 0.35;
+}
+html:not(.dark) .holo-card:hover .holo-card__face canvas {
+  opacity: 0.7;
+}

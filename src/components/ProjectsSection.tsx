@@ -3,6 +3,8 @@ import { VERIFIED_PROJECTS, Project } from '../data/projects';
 import { ProjectBrowserPreview } from './ProjectBrowserPreview';
 import { ProjectExpandedModal } from './ProjectExpandedModal';
 import { Body, Label, Display } from './Typography';
+import { ScrollReveal } from './ui/ScrollReveal';
+import { HoloCard } from './ui/HoloCard';
 
 export function ProjectsSection() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -89,13 +91,13 @@ export function ProjectsSection() {
               </Label>
             </div>
 
-            <Display size="lg" className="text-slate-900 dark:text-white uppercase tracking-tight">
+            <ScrollReveal as="h2" textClassName="text-slate-900 dark:text-white uppercase tracking-tight text-3xl sm:text-4xl lg:text-5xl font-extrabold font-sans block">
               WORK
-            </Display>
+            </ScrollReveal>
 
-            <Body size="lg" className="text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
+            <ScrollReveal as="p" textClassName="text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed text-base sm:text-lg block">
               Selected web applications, interface design projects, and interactive tools built for production.
-            </Body>
+            </ScrollReveal>
           </div>
 
           {/* Index Counter & Navigation Controls */}
@@ -166,9 +168,12 @@ export function ProjectsSection() {
 
               {/* Project Title & Short Verified Description */}
               <div className="space-y-3">
-                <h3 className="font-sans font-bold text-2xl sm:text-3xl lg:text-4xl text-slate-900 dark:text-white tracking-tight leading-tight">
+                <ScrollReveal
+                  as="h3"
+                  textClassName="font-sans font-bold text-2xl sm:text-3xl lg:text-4xl text-slate-900 dark:text-white tracking-tight leading-tight block"
+                >
                   {currentProject.title}
-                </h3>
+                </ScrollReveal>
                 
                 <Body size="md" className="text-slate-600 dark:text-slate-300 leading-relaxed">
                   {currentProject.shortDescription}
@@ -266,37 +271,48 @@ export function ProjectsSection() {
           {VERIFIED_PROJECTS.map((proj, idx) => {
             const isSelected = currentIndex === idx;
             return (
-              <button
+              <HoloCard
                 key={proj.id}
-                type="button"
-                onClick={() => selectProject(idx)}
-                aria-selected={isSelected}
-                className={`text-left p-4 rounded-xl transition-all duration-300 motion-spring cursor-pointer border flex flex-col justify-between min-h-[100px] hover:-translate-y-0.5 active:translate-y-0 shadow-xs ${
-                  isSelected
-                    ? 'bg-blue-50/80 dark:bg-[#131B2A] border-blue-500/80 dark:border-[#3B82F6]/70 shadow-sm ring-1 ring-blue-500/30 dark:ring-[#60A5FA]/50 scale-[1.01]'
-                    : 'bg-white dark:bg-[#0E1420]/60 hover:bg-slate-50 dark:hover:bg-[#131B2A]/80 border-slate-200 dark:border-white/[0.06] hover:border-slate-300 dark:hover:border-white/[0.18]'
-                }`}
+                preset="bursts"
+                intensity={isSelected ? 0.7 : 0.4}
+                glare={0.3}
+                tiltMax={7}
+                hoverScale={1.02}
+                shadow={false}
+                radius={12}
+                className="w-full h-full"
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-[#1A56DB] dark:text-[#60A5FA] font-semibold">
-                    {proj.number}
-                  </span>
-                  <span
-                    className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                      isSelected ? 'bg-[#1A56DB] dark:bg-[#60A5FA] shadow-[0_0_8px_rgba(26,86,219,0.8)] scale-125' : 'bg-slate-300 dark:bg-slate-700'
-                    }`}
-                  />
-                </div>
+                <button
+                  type="button"
+                  onClick={() => selectProject(idx)}
+                  aria-selected={isSelected}
+                  className={`w-full h-full text-left p-4 rounded-xl transition-all duration-300 motion-spring cursor-pointer border flex flex-col justify-between min-h-[100px] shadow-xs ${
+                    isSelected
+                      ? 'bg-blue-50/90 dark:bg-[#131B2A] border-blue-500/80 dark:border-[#3B82F6]/70 shadow-sm ring-1 ring-blue-500/30 dark:ring-[#60A5FA]/50 scale-[1.01]'
+                      : 'bg-white/95 dark:bg-[#0E1420]/80 hover:bg-slate-50 dark:hover:bg-[#131B2A]/90 border-slate-200 dark:border-white/[0.06] hover:border-slate-300 dark:hover:border-white/[0.18]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs text-[#1A56DB] dark:text-[#60A5FA] font-semibold">
+                      {proj.number}
+                    </span>
+                    <span
+                      className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                        isSelected ? 'bg-[#1A56DB] dark:bg-[#60A5FA] shadow-[0_0_8px_rgba(26,86,219,0.8)] scale-125' : 'bg-slate-300 dark:bg-slate-700'
+                      }`}
+                    />
+                  </div>
 
-                <div className="mt-2">
-                  <span className="font-sans font-semibold text-sm text-slate-900 dark:text-slate-100 block truncate">
-                    {proj.title}
-                  </span>
-                  <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400 block truncate mt-0.5">
-                    {proj.domain}
-                  </span>
-                </div>
-              </button>
+                  <div className="mt-2">
+                    <span className="font-sans font-semibold text-sm text-slate-900 dark:text-slate-100 block truncate">
+                      {proj.title}
+                    </span>
+                    <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400 block truncate mt-0.5">
+                      {proj.domain}
+                    </span>
+                  </div>
+                </button>
+              </HoloCard>
             );
           })}
         </div>
