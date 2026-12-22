@@ -1,7 +1,17 @@
 .holo-card {
   --hc-w: 100%;
-  --hc-ratio: auto;
   --hc-radius: 16px;
+  --hc-px: 50%;
+  --hc-py: 35%;
+  --hc-rx: 0deg;
+  --hc-ry: 0deg;
+  --hc-scale: 1;
+  --hc-turn: 0deg;
+  --hc-intensity: 0.5;
+  --hc-glare: 0.35;
+  --hc-foil: #b8d5ff;
+  --hc-frame: 2px;
+  --hc-edge: 0.5;
   position: relative;
   display: block;
   width: var(--hc-w);
@@ -9,7 +19,6 @@
   border-radius: var(--hc-radius);
   outline: none;
   touch-action: pan-y;
-  perspective: 1100px;
 }
 
 .holo-card[data-flippable] {
@@ -17,20 +26,19 @@
 }
 
 .holo-card[data-flippable]:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 6px;
+  outline: 2px solid #3b82f6;
+  outline-offset: 4px;
 }
 
 .holo-card__shadow {
   position: absolute;
-  inset: 5% 5% -3%;
+  inset: 6% 5% -2%;
   border-radius: var(--hc-radius);
-  background: rgba(0, 0, 0, 0.28);
-  filter: blur(24px);
+  background: rgba(15, 23, 42, 0.14);
+  filter: blur(20px);
   pointer-events: none;
-  will-change: transform;
   z-index: 0;
-  transition: opacity 0.3s ease;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
 }
 
 .dark .holo-card__shadow {
@@ -42,9 +50,13 @@
   width: 100%;
   height: 100%;
   border-radius: var(--hc-radius);
-  transform-style: preserve-3d;
-  will-change: transform;
+  transform: perspective(1100px) scale(var(--hc-scale)) rotateX(var(--hc-rx)) rotateY(calc(var(--hc-ry) + var(--hc-turn)));
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 1;
+}
+
+.holo-card[data-active='true'] .holo-card__rotor {
+  transition: transform 0.08s linear;
 }
 
 .holo-card__face {
@@ -84,39 +96,131 @@
   z-index: 1;
 }
 
-.holo-card__face canvas {
+/* Pure CSS holographic foil & glare overlay (no WebGL context limit) */
+.holo-card__foil {
   position: absolute;
   inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
   z-index: 3;
   pointer-events: none;
-  opacity: 0;
-  mix-blend-mode: color-dodge;
-  transition: opacity 0.35s ease;
   border-radius: var(--hc-radius);
+  opacity: calc(0.12 * var(--hc-intensity));
+  transition: opacity 0.3s ease;
+  background-blend-mode: screen;
 }
 
-.holo-card:hover .holo-card__face canvas,
-.holo-card[data-active='true'] .holo-card__face canvas {
-  opacity: 0.85;
+.holo-card[data-active='true'] .holo-card__foil,
+.holo-card:hover .holo-card__foil {
+  opacity: calc(0.32 * var(--hc-intensity));
 }
 
-.holo-card[data-ready] .holo-card__face canvas {
-  /* Subtle ambient shimmer when idle */
-  opacity: 0.45;
+.holo-card__glare {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  border-radius: var(--hc-radius);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    280px circle at var(--hc-px) var(--hc-py),
+    rgba(255, 255, 255, calc(0.45 * var(--hc-glare))),
+    transparent 65%
+  );
 }
 
-.holo-card[data-ready]:hover .holo-card__face canvas {
-  opacity: 0.95;
+.holo-card[data-active='true'] .holo-card__glare,
+.holo-card:hover .holo-card__glare {
+  opacity: 1;
 }
 
-/* Light mode blend tuning */
-html:not(.dark) .holo-card__face canvas {
-  mix-blend-mode: multiply;
-  opacity: 0.35;
+/* Iridescent edge hairline glow */
+.holo-card__edge {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  border-radius: var(--hc-radius);
+  box-shadow: inset 0 0 0 1px rgba(96, 165, 250, calc(0.35 * var(--hc-edge)));
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
-html:not(.dark) .holo-card:hover .holo-card__face canvas {
-  opacity: 0.7;
+
+.holo-card[data-active='true'] .holo-card__edge,
+.holo-card:hover .holo-card__edge {
+  opacity: 1;
+}
+
+/* Light Mode subtlety so card typography & icons always stay crisp */
+html:not(.dark) .holo-card__foil {
+  opacity: calc(0.06 * var(--hc-intensity));
+}
+
+html:not(.dark) .holo-card[data-active='true'] .holo-card__foil,
+html:not(.dark) .holo-card:hover .holo-card__foil {
+  opacity: calc(0.16 * var(--hc-intensity));
+}
+
+html:not(.dark) .holo-card__glare {
+  background: radial-gradient(
+    280px circle at var(--hc-px) var(--hc-py),
+    rgba(59, 130, 246, calc(0.2 * var(--hc-glare))),
+    transparent 65%
+  );
+}
+
+/* Preset textures */
+.holo-card[data-preset='shards'] .holo-card__foil {
+  background-image:
+    linear-gradient(125deg, transparent 15%, rgba(56, 189, 248, 0.35) 35%, rgba(129, 140, 248, 0.25) 55%, rgba(244, 114, 182, 0.22) 72%, transparent 88%),
+    radial-gradient(220px circle at var(--hc-px) var(--hc-py), rgba(255, 255, 255, 0.35), transparent 60%);
+}
+
+.holo-card[data-preset='bursts'] .holo-card__foil {
+  background-image:
+    conic-gradient(from 180deg at var(--hc-px) var(--hc-py), rgba(59, 130, 246, 0.35), rgba(56, 189, 248, 0.2), rgba(168, 85, 247, 0.25), rgba(59, 130, 246, 0.35));
+}
+
+.holo-card[data-preset='cosmos'] .holo-card__foil {
+  background-image:
+    radial-gradient(260px circle at var(--hc-px) var(--hc-py), rgba(96, 165, 250, 0.38), rgba(99, 102, 241, 0.16) 45%, transparent 75%),
+    linear-gradient(135deg, rgba(14, 165, 233, 0.12), transparent 50%, rgba(168, 85, 247, 0.14));
+}
+
+.holo-card[data-preset='rainbow'] .holo-card__foil {
+  background-image:
+    linear-gradient(115deg, rgba(59, 130, 246, 0.28), rgba(16, 185, 129, 0.2), rgba(250, 204, 21, 0.18), rgba(244, 114, 182, 0.24), rgba(99, 102, 241, 0.28));
+}
+
+.holo-card[data-preset='glitter'] .holo-card__foil {
+  background-image:
+    radial-gradient(1.5px 1.5px at 20% 30%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1.5px 1.5px at 72% 48%, rgba(147, 197, 253, 0.55), transparent),
+    radial-gradient(1.5px 1.5px at 45% 75%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(200px circle at var(--hc-px) var(--hc-py), rgba(191, 219, 254, 0.28), transparent 65%);
+}
+
+.holo-card[data-preset='gold'] .holo-card__foil {
+  background-image:
+    linear-gradient(125deg, rgba(245, 158, 11, 0.26), rgba(253, 224, 71, 0.22) 40%, rgba(217, 119, 6, 0.18) 70%, transparent 95%),
+    radial-gradient(220px circle at var(--hc-px) var(--hc-py), rgba(254, 240, 138, 0.3), transparent 65%);
+}
+
+.holo-card[data-preset='stars'] .holo-card__foil {
+  background-image:
+    radial-gradient(2px 2px at 18% 24%, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(2px 2px at 80% 30%, rgba(147, 197, 253, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 56% 68%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(220px circle at var(--hc-px) var(--hc-py), rgba(96, 165, 250, 0.28), transparent 65%);
+}
+
+.holo-card[data-preset='swirl'] .holo-card__foil {
+  background-image:
+    repeating-conic-gradient(from 0deg at var(--hc-px) var(--hc-py), rgba(59, 130, 246, 0.16) 0deg 30deg, transparent 30deg 60deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-card__rotor {
+    transform: none !important;
+    transition: none !important;
+  }
 }

@@ -82,6 +82,27 @@ const DISCIPLINE_DATA: Record<DisciplineId, DisciplineDetail> = {
 
 export function AboutSection() {
   const [activeDiscipline, setActiveDiscipline] = useState<DisciplineId>('convergence');
+  const portraitSources = Array.from(
+    new Set(
+      [
+        personalProfile.portrait.webpSrc,
+        personalProfile.portrait.src,
+        personalProfile.portrait.pngSrc,
+        personalProfile.portrait.localSrc,
+        personalProfile.portrait.cloudSrc,
+      ].filter((value): value is string => Boolean(value && value.trim()))
+    )
+  );
+  const [portraitIndex, setPortraitIndex] = useState(0);
+  const [portraitFailed, setPortraitFailed] = useState(false);
+
+  const handlePortraitError = () => {
+    if (portraitIndex < portraitSources.length - 1) {
+      setPortraitIndex((prev) => prev + 1);
+    } else {
+      setPortraitFailed(true);
+    }
+  };
 
   const currentDetail = DISCIPLINE_DATA[activeDiscipline];
 
@@ -136,28 +157,33 @@ export function AboutSection() {
           <div className="lg:col-span-5 flex flex-col items-center lg:items-start space-y-5">
             <div className="w-full max-w-md lg:max-w-none">
               
-              {/* Dignified Editorial Portrait Framing */}
-              <div className="relative group rounded-2xl overflow-hidden bg-slate-100 dark:bg-[#0A0E16] border border-slate-300/80 dark:border-white/[0.12] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.12)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)]">
+              {/* Dignified Static Editorial Portrait Framing */}
+              <div className="relative rounded-2xl overflow-hidden bg-slate-100 dark:bg-[#0A0E16] border border-slate-300/80 dark:border-white/[0.12] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.12)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)]">
                 <div
                   id="about-portrait-anchor"
-                  className="relative aspect-[4/5] sm:aspect-[3/4] lg:aspect-[4/5] w-full overflow-hidden transition-opacity duration-300"
+                  className="relative aspect-[4/5] sm:aspect-[3/4] lg:aspect-[4/5] w-full overflow-hidden opacity-100"
                 >
-                  <picture className="w-full h-full block">
-                    {personalProfile.portrait.webpSrc && (
-                      <source
-                        srcSet={personalProfile.portrait.webpSrc}
-                        type="image/webp"
-                      />
-                    )}
+                  {!portraitFailed && portraitSources[portraitIndex] ? (
                     <img
-                      src={personalProfile.portrait.src}
+                      src={portraitSources[portraitIndex]}
                       alt={personalProfile.portrait.alt}
-                      loading="lazy"
+                      loading="eager"
                       decoding="async"
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
+                      onError={handlePortraitError}
+                      className="w-full h-full object-cover object-top opacity-100 block"
                     />
-                  </picture>
+                  ) : (
+                    <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-slate-200 dark:bg-[#131B2A]">
+                      <div className="w-16 h-16 rounded-full bg-white/80 dark:bg-white/[0.05] border border-slate-300 dark:border-white/[0.1] flex items-center justify-center mb-3 text-slate-500 dark:text-slate-400">
+                        <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                      </div>
+                      <span className="text-sm font-semibold text-slate-800 dark:text-slate-200">{personalProfile.name}</span>
+                      <span className="text-xs text-slate-500 dark:text-slate-400 mt-1">Personal Portrait</span>
+                    </div>
+                  )}
 
                   {/* Restrained subtle dark gradient vignette at the base */}
                   <div
@@ -429,13 +455,13 @@ export function AboutSection() {
               <div className="lg:col-span-5 flex flex-col items-center justify-center p-4">
                 <div className="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
                   
-                  {/* Outer Orbit Guide Ring with subtle float */}
-                  <svg className="w-full h-full animate-float-slow" viewBox="0 0 280 280">
+                  {/* Outer Orbit Guide Ring */}
+                  <svg className="w-full h-full" viewBox="0 0 280 280" role="img" aria-label="Triad Convergence diagram showing Code, Design, and AI">
                     <circle
                       cx="140"
                       cy="140"
                       r="120"
-                      className="fill-none stroke-white/[0.08]"
+                      className="fill-none stroke-slate-300 dark:stroke-white/[0.12]"
                       strokeWidth="1"
                       strokeDasharray="4 4"
                     />
@@ -445,8 +471,8 @@ export function AboutSection() {
                       points="140,55 60,195 220,195"
                       className={`transition-all duration-500 fill-none ${
                         activeDiscipline === 'convergence'
-                          ? 'stroke-[#60A5FA] stroke-[2] shadow-[0_0_12px_rgba(96,165,250,0.5)]'
-                          : 'stroke-white/[0.12]'
+                          ? 'stroke-[#1A56DB] dark:stroke-[#60A5FA] stroke-[2]'
+                          : 'stroke-slate-300 dark:stroke-white/[0.18]'
                       }`}
                       strokeWidth="1.5"
                     />
@@ -462,10 +488,10 @@ export function AboutSection() {
                         r={activeDiscipline === 'code' ? '34' : '28'}
                         className={`transition-all duration-300 motion-spring ${
                           activeDiscipline === 'code'
-                            ? 'fill-[#1A56DB]/40 stroke-[#60A5FA] stroke-[2] filter drop-shadow(0 0 8px rgba(96,165,250,0.6))'
+                            ? 'fill-[#1A56DB]/15 dark:fill-[#1A56DB]/40 stroke-[#1A56DB] dark:stroke-[#60A5FA] stroke-[2]'
                             : activeDiscipline === 'convergence'
-                            ? 'fill-[#0E1420] stroke-[#60A5FA]/60 stroke-[1.5]'
-                            : 'fill-[#0B0F17] stroke-white/[0.15] stroke-[1] group-hover:stroke-white/[0.4]'
+                            ? 'fill-white dark:fill-[#0E1420] stroke-[#1A56DB]/60 dark:stroke-[#60A5FA]/60 stroke-[1.5]'
+                            : 'fill-slate-100 dark:fill-[#0B0F17] stroke-slate-300 dark:stroke-white/[0.2] stroke-[1] group-hover:stroke-slate-500 dark:group-hover:stroke-white/[0.45]'
                         }`}
                       />
                       <text
@@ -474,8 +500,8 @@ export function AboutSection() {
                         textAnchor="middle"
                         className={`text-[10px] font-mono font-bold uppercase transition-colors ${
                           activeDiscipline === 'code' || activeDiscipline === 'convergence'
-                            ? 'fill-white'
-                            : 'fill-slate-400 group-hover:fill-white'
+                            ? 'fill-[#1A56DB] dark:fill-white'
+                            : 'fill-slate-600 dark:fill-slate-300 group-hover:fill-slate-900 dark:group-hover:fill-white'
                         }`}
                       >
                         CODE
@@ -493,10 +519,10 @@ export function AboutSection() {
                         r={activeDiscipline === 'design' ? '34' : '28'}
                         className={`transition-all duration-300 motion-spring ${
                           activeDiscipline === 'design'
-                            ? 'fill-[#1A56DB]/40 stroke-[#60A5FA] stroke-[2] filter drop-shadow(0 0 8px rgba(96,165,250,0.6))'
+                            ? 'fill-[#1A56DB]/15 dark:fill-[#1A56DB]/40 stroke-[#1A56DB] dark:stroke-[#60A5FA] stroke-[2]'
                             : activeDiscipline === 'convergence'
-                            ? 'fill-[#0E1420] stroke-[#60A5FA]/60 stroke-[1.5]'
-                            : 'fill-[#0B0F17] stroke-white/[0.15] stroke-[1] group-hover:stroke-white/[0.4]'
+                            ? 'fill-white dark:fill-[#0E1420] stroke-[#1A56DB]/60 dark:stroke-[#60A5FA]/60 stroke-[1.5]'
+                            : 'fill-slate-100 dark:fill-[#0B0F17] stroke-slate-300 dark:stroke-white/[0.2] stroke-[1] group-hover:stroke-slate-500 dark:group-hover:stroke-white/[0.45]'
                         }`}
                       />
                       <text
@@ -505,8 +531,8 @@ export function AboutSection() {
                         textAnchor="middle"
                         className={`text-[10px] font-mono font-bold uppercase transition-colors ${
                           activeDiscipline === 'design' || activeDiscipline === 'convergence'
-                            ? 'fill-white'
-                            : 'fill-slate-400 group-hover:fill-white'
+                            ? 'fill-[#1A56DB] dark:fill-white'
+                            : 'fill-slate-600 dark:fill-slate-300 group-hover:fill-slate-900 dark:group-hover:fill-white'
                         }`}
                       >
                         DESIGN
@@ -524,10 +550,10 @@ export function AboutSection() {
                         r={activeDiscipline === 'ai' ? '34' : '28'}
                         className={`transition-all duration-300 motion-spring ${
                           activeDiscipline === 'ai'
-                            ? 'fill-[#1A56DB]/40 stroke-[#60A5FA] stroke-[2] filter drop-shadow(0 0 8px rgba(96,165,250,0.6))'
+                            ? 'fill-[#1A56DB]/15 dark:fill-[#1A56DB]/40 stroke-[#1A56DB] dark:stroke-[#60A5FA] stroke-[2]'
                             : activeDiscipline === 'convergence'
-                            ? 'fill-[#0E1420] stroke-[#60A5FA]/60 stroke-[1.5]'
-                            : 'fill-[#0B0F17] stroke-white/[0.15] stroke-[1] group-hover:stroke-white/[0.4]'
+                            ? 'fill-white dark:fill-[#0E1420] stroke-[#1A56DB]/60 dark:stroke-[#60A5FA]/60 stroke-[1.5]'
+                            : 'fill-slate-100 dark:fill-[#0B0F17] stroke-slate-300 dark:stroke-white/[0.2] stroke-[1] group-hover:stroke-slate-500 dark:group-hover:stroke-white/[0.45]'
                         }`}
                       />
                       <text
@@ -536,8 +562,8 @@ export function AboutSection() {
                         textAnchor="middle"
                         className={`text-[10px] font-mono font-bold uppercase transition-colors ${
                           activeDiscipline === 'ai' || activeDiscipline === 'convergence'
-                            ? 'fill-white'
-                            : 'fill-slate-400 group-hover:fill-white'
+                            ? 'fill-[#1A56DB] dark:fill-white'
+                            : 'fill-slate-600 dark:fill-slate-300 group-hover:fill-slate-900 dark:group-hover:fill-white'
                         }`}
                       >
                         AI
@@ -555,15 +581,19 @@ export function AboutSection() {
                         r={activeDiscipline === 'convergence' ? '32' : '24'}
                         className={`transition-all duration-300 motion-spring ${
                           activeDiscipline === 'convergence'
-                            ? 'fill-[#1A56DB]/60 stroke-[#60A5FA] stroke-[2] filter drop-shadow(0 0 10px rgba(96,165,250,0.7))'
-                            : 'fill-[#0B0F17] stroke-white/[0.2] stroke-[1] group-hover:stroke-white/[0.4]'
+                            ? 'fill-[#1A56DB] dark:fill-[#1A56DB]/70 stroke-[#1A56DB] dark:stroke-[#60A5FA] stroke-[2]'
+                            : 'fill-white dark:fill-[#0B0F17] stroke-slate-400 dark:stroke-white/[0.25] stroke-[1] group-hover:stroke-slate-600 dark:group-hover:stroke-white/[0.45]'
                         }`}
                       />
                       <text
                         x="140"
                         y="152"
                         textAnchor="middle"
-                        className="text-[9px] font-mono font-bold fill-white uppercase"
+                        className={`text-[9px] font-mono font-bold uppercase transition-colors ${
+                          activeDiscipline === 'convergence'
+                            ? 'fill-white'
+                            : 'fill-slate-800 dark:fill-white'
+                        }`}
                       >
                         CORE
                       </text>

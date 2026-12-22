@@ -26,9 +26,9 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   children,
   scrollContainerRef,
   enableBlur = true,
-  baseOpacity = 0.1,
-  baseRotation = 2.5,
-  blurStrength = 4,
+  baseOpacity = 0.35,
+  baseRotation = 1.5,
+  blurStrength = 2,
   containerClassName = '',
   textClassName = '',
   rotationEnd = 'bottom bottom',
@@ -146,7 +146,14 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
       );
     }
 
+    const refreshId = requestAnimationFrame(() => ScrollTrigger.refresh());
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener('load', onLoad);
+    document.fonts?.ready?.then(() => ScrollTrigger.refresh()).catch(() => {});
+
     return () => {
+      cancelAnimationFrame(refreshId);
+      window.removeEventListener('load', onLoad);
       rotTween.scrollTrigger?.kill();
       rotTween.kill();
       if (wordsTween) {

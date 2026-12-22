@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { personalProfile, NAV_ITEMS, NavItem } from '../data/portfolio';
 import { CONTACT_CONFIG } from '../data/contact';
 
@@ -8,6 +8,13 @@ interface FooterProps {
 
 export function Footer({ onNavClick }: FooterProps) {
   const currentYear = new Date().getFullYear();
+  const [logoSrc, setLogoSrc] = useState<string>(personalProfile.logo.src);
+
+  const handleLogoError = () => {
+    if (logoSrc === personalProfile.logo.src) {
+      setLogoSrc(personalProfile.logo.altSrc);
+    }
+  };
 
   return (
     <footer
@@ -28,10 +35,11 @@ export function Footer({ onNavClick }: FooterProps) {
           {/* Identity & Mission (md:col-span-5) */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3 group cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-              <div className="w-8 h-8 rounded-lg overflow-hidden bg-white dark:bg-[#131B2A] border border-slate-200 dark:border-white/[0.1] flex items-center justify-center p-1 group-hover:border-[#1A56DB] dark:group-hover:border-[#60A5FA]/60 group-hover:scale-105 group-hover:shadow-[0_0_12px_rgba(26,86,219,0.2)] motion-spring transition-all duration-300">
+              <div className="w-8 h-8 rounded-lg overflow-hidden bg-white/95 border border-slate-200 dark:border-white/20 flex items-center justify-center p-1 group-hover:border-[#1A56DB] dark:group-hover:border-[#60A5FA]/60 group-hover:scale-105 group-hover:shadow-[0_0_12px_rgba(26,86,219,0.2)] motion-spring transition-all duration-300">
                 <img
-                  src={personalProfile.logo.src}
+                  src={logoSrc}
                   alt={personalProfile.logo.alt}
+                  onError={handleLogoError}
                   className="w-full h-full object-contain"
                 />
               </div>

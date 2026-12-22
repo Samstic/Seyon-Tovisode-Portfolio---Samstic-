@@ -67,12 +67,12 @@ export function Header({ activeSectionId = 'home', onNavClick, onCtaClick }: Hea
             aria-label="Seyon Tovisode Portfolio Homepage"
           >
             {/* Authoritative Brand Logo */}
-            <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-lg overflow-hidden bg-slate-100 dark:bg-[#131B2A] border border-slate-200 dark:border-white/[0.1] flex items-center justify-center p-1 group-hover:border-[#3B82F6]/60 group-hover:scale-105 group-hover:shadow-[0_0_14px_rgba(59,130,246,0.3)] transition-all duration-300 motion-spring">
+            <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-lg overflow-hidden bg-white/95 border border-slate-200 dark:border-white/20 flex items-center justify-center p-1 group-hover:border-[#3B82F6]/60 group-hover:scale-105 group-hover:shadow-[0_0_14px_rgba(59,130,246,0.3)] transition-all duration-300 motion-spring">
               <img
                 src={logoSrc}
                 alt={personalProfile.logo.alt}
                 onError={handleLogoError}
-                className="w-full h-full object-contain transition-transform duration-300 group-hover:rotate-3"
+                className="w-full h-full object-contain"
               />
             </div>
             

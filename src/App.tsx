@@ -10,7 +10,6 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { BackToTop } from './components/BackToTop';
 import { FloatingContactButton } from './components/FloatingContactButton';
-import { ScrollCoinTransition } from './components/ScrollCoinTransition';
 import { MilestoneNotice } from './components/MilestoneNotice';
 import { NavItem } from './data/portfolio';
 
@@ -120,9 +119,6 @@ export default function App() {
 
         {/* 07 — FOOTER */}
         <Footer onNavClick={handleNavClick} />
-
-        {/* Signature Scroll-Driven 3D Coin Portrait Transition */}
-        <ScrollCoinTransition />
 
         {/* Intelligent Floating Contact Button with Micro-Glitch Accent */}
         <FloatingContactButton />

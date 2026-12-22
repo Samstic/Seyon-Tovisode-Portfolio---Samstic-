@@ -193,16 +193,20 @@ export function Hero({ onExploreClick, onContactClick }: HeroProps) {
           <div className="lg:col-span-5 flex flex-col items-center lg:items-end order-1 lg:order-2">
             <div className="w-full max-w-sm sm:max-w-md lg:max-w-none">
               
-              {/* Editorial Image Container with subtle tilt */}
-              <div className="relative group">
-                <div id="hero-portrait-anchor" className="transition-opacity duration-300">
+              {/* Static Editorial Image Container */}
+              <div className="relative">
+                <div id="hero-portrait-anchor" className="opacity-100">
                   <ImageContainer
                     src={personalProfile.portrait.src}
                     webpSrc={personalProfile.portrait.webpSrc}
-                    fallbackSrc={personalProfile.portrait.pngSrc || personalProfile.portrait.cloudSrc}
+                    fallbackSrc={personalProfile.portrait.pngSrc}
+                    fallbackSrcs={[
+                      personalProfile.portrait.localSrc,
+                      personalProfile.portrait.cloudSrc || '',
+                    ].filter(Boolean)}
                     alt={personalProfile.portrait.alt}
                     aspectRatio="tall"
-                    enableTilt={true}
+                    enableTilt={false}
                     priority={true}
                     className="w-full"
                   />

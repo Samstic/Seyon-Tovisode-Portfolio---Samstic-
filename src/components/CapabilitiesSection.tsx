@@ -388,7 +388,7 @@ export function CapabilitiesSection() {
                             viewBox={tool.viewBox || '0 0 24 24'}
                             aria-hidden="true"
                           >
-                            <path d={tool.svgPath} />
+                            <path fillRule="evenodd" clipRule="evenodd" d={tool.svgPath} />
                           </svg>
                         </div>
 
@@ -448,7 +448,7 @@ export function CapabilitiesSection() {
                             viewBox={tool.viewBox || '0 0 24 24'}
                             aria-hidden="true"
                           >
-                            <path d={tool.svgPath} />
+                            <path fillRule="evenodd" clipRule="evenodd" d={tool.svgPath} />
                           </svg>
                         </div>
 
@@ -508,7 +508,7 @@ export function CapabilitiesSection() {
                             viewBox={tool.viewBox || '0 0 24 24'}
                             aria-hidden="true"
                           >
-                            <path d={tool.svgPath} />
+                            <path fillRule="evenodd" clipRule="evenodd" d={tool.svgPath} />
                           </svg>
                         </div>
 
@@ -546,16 +546,16 @@ export function CapabilitiesSection() {
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <span className="text-xs font-semibold tracking-wider uppercase text-slate-400 block">
+              <span className="text-xs font-semibold tracking-wider uppercase text-slate-700 dark:text-slate-300 block">
                 Technical Stack &amp; Core Tools
               </span>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
                 {activeCapability
                   ? `Tools and technologies used in: ${activeCapability.name}`
                   : 'Core technologies used across development, design, and deployment.'}
               </p>
             </div>
-            <span className="text-xs font-mono text-slate-400">
+            <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
               {CANDIDATE_TECHNOLOGIES.length} Technologies
             </span>
           </div>
@@ -595,7 +595,7 @@ export function CapabilitiesSection() {
                         viewBox={tech.viewBox || '0 0 24 24'}
                         aria-hidden="true"
                       >
-                        <path d={tech.svgPath} />
+                        <path fillRule="evenodd" clipRule="evenodd" d={tech.svgPath} />
                       </svg>
                     </div>
 
@@ -642,7 +642,7 @@ export function CapabilitiesSection() {
                       viewBox={selectedTech.viewBox || '0 0 24 24'}
                       aria-hidden="true"
                     >
-                      <path d={selectedTech.svgPath} />
+                      <path fillRule="evenodd" clipRule="evenodd" d={selectedTech.svgPath} />
                     </svg>
                   </div>
                   
